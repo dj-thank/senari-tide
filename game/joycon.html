@@ -1,0 +1,36 @@
+<dialog id="joyPanel" class="cabin portRoom" aria-labelledby="joyTitle">
+ <div class="wood">
+  <header class="logHead">
+   <div><div class="logMark"><i></i>SENARI　/　片手操作</div><h2 id="joyTitle">Joy-Con 2</h2></div>
+   <button id="joyClose" class="close" aria-label="設定を閉じる">×</button>
+  </header>
+  <div id="joySides" class="deviceList" role="group" aria-label="使うコントローラー">
+   <button data-side="">使わない</button>
+   <button data-side="L">左　L</button><button data-side="R">右　R</button>
+  </div>
+  <div id="joyConnection">
+   <p id="joyStatus" role="status"></p>
+   <button id="joyConnect" class="gold" hidden>Bluetooth 接続</button>
+  </div>
+  <div class="joyGrid" id="joyGrid" hidden>
+   <section>
+    <h3>ジャイロ照準</h3>
+    <p>ボタン面を上にして、ZL・ZR 側を画面へ。静止中は自動で補正します。</p>
+    <div id="joyPreview" aria-label="照準プレビュー">
+     <div id="joyDot"></div><output id="joyPressed"></output>
+    </div>
+    <div class="joyTools"><button id="joyCal">静止して補正</button><button id="joyCenter">中央に戻す</button></div>
+    <p class="joyNote">中央を向けて Y（右）または ←（左）で照準をリセット。</p>
+   </section>
+   <section>
+    <h3>感度と振動</h3>
+    <div class="prefRow"><label for="joyGain">感度</label><input id="joyGain" type="range" min="25" max="250" step="5"><output for="joyGain" id="joyGainValue"></output></div>
+    <div class="joyFlip"><label><input id="joyX" type="checkbox"> 左右反転</label><label><input id="joyY" type="checkbox"> 上下反転</label></div>
+    <label class="prefRow">振動<input id="joyMotor" type="checkbox"></label>
+    <div class="prefRow"><label for="joyLevel">強さ</label><input id="joyLevel" type="range" min="5" max="100" step="5"><output for="joyLevel" id="joyLevelValue"></output></div>
+    <div class="joyTools"><button id="joyRecoil">発射を試す</button><button id="joyHit">被弾を試す</button></div>
+    <div class="joyTools"><button id="joyReset">この側を初期化</button><button id="joyDone" class="gold">完了</button></div>
+   </section>
+  </div>
+ </div>
+</dialog>

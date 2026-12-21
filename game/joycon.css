@@ -1,0 +1,49 @@
+#joyPanel { width:min(94vw,780px); font-size:15px }
+#joyPanel .wood { padding:clamp(16px,3vw,26px) }
+#joyPanel .logHead { margin-bottom:12px }
+#joyPanel h2 { font:700 26px/1.1 system-ui,sans-serif; letter-spacing:0 }
+#joyPanel h3 { margin:0 0 4px; font-size:17px; color:#ffe2a3 }
+#joyPanel p { color:#c1dacc; font-size:14px; line-height:1.55 }
+#joyPanel #joyStatus { padding:10px 0; color:#ffd389; min-height:1.55em }
+#joyPanel[data-live=true] #joyStatus { color:#9ffad8 }
+.joyGrid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,3vw,36px) }
+.joyGrid section { min-width:0 }
+#joyPanel button { min-height:36px }
+#joyPanel .prefRow { min-height:39px; padding:2px 0; gap:8px }
+#joyPanel .prefRow input[type=range] { height:32px }
+#joyPanel .prefRow output { width:5ch }
+#joyPreview { position:relative; height:116px; border:1px solid #c4d6b548; margin:10px 0; overflow:hidden;
+ background:linear-gradient(90deg,transparent calc(50% - .5px),#c4d6b533 50%,transparent calc(50% + .5px)),
+ linear-gradient(transparent calc(50% - .5px),#c4d6b533 50%,transparent calc(50% + .5px)),radial-gradient(ellipse,#173f36,#071916) }
+#joyDot { position:absolute; left:50%; top:50%; width:18px; height:18px; transform:translate(-50%,-50%);
+ border-radius:50%; border:2px solid #ffca75; box-shadow:0 0 8px #ffca7555; background:radial-gradient(circle,#ffca75 2px,transparent 2.5px) }
+#joyPressed { position:absolute; left:9px; bottom:5px; color:#99f7dd; font:700 14px system-ui,sans-serif }
+.joyTools,.joyFlip { display:flex; gap:10px; margin-top:9px }
+.joyTools button { flex:1; border:1px solid #b8e1d375; border-radius:4px; font-size:14px }
+.joyFlip { justify-content:space-between; padding-bottom:6px }
+.joyFlip input { accent-color:#ffbf52 }
+#joyPanel :is(button,input):focus-visible { outline:2px solid #a2fada; outline-offset:2px }
+#joyPanel button:disabled { cursor:default; opacity:.45 }
+@media(max-width:680px){.joyGrid{grid-template-columns:1fr}#joyPanel .wood{padding:16px}}
+
+#joyGrid[hidden], #joySettings[hidden], #joyConnect[hidden] { display:none }
+#joySetup { border:1px solid #ffcb7988; color:#ffcf82; border-radius:4px; padding:0 14px; font-size:14px }
+#joyConnection { display:flex; align-items:center; gap:14px; min-height:58px }
+#joyConnect { flex:none; margin-left:auto; padding:0 18px }
+#joyPanel:not([data-live=true]) .joyGrid { border-top:1px solid #c4d6b52e; padding-top:10px }
+@media(max-width:480px){
+ #joySides button { font-size:12px; padding-inline:3px }
+ #joyConnection { flex-wrap:wrap; gap:0; padding:4px 0 12px }
+ #joySetup { font-size:12px; padding:0 8px }
+}
+#joyPanel #joyConnect { font-size:14px;white-space:nowrap }
+
+#joySettings:not([hidden]) { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 4px }
+#joyInputLabel { color:#bfe3d4;font-size:14px }
+#joySetup { min-height:44px }
+#joyPanel .joyNote { margin-top:12px;font-size:13px }
+#manual #deviceList [data-input="joy"] { flex:1.45 }
+@media(max-width:440px){
+ #manual #deviceList button { font-size:clamp(11px,3.4vw,14px);padding-inline:1px }
+ #manual #deviceList [data-input="joy"] { flex:1.7 }
+}

@@ -10,6 +10,7 @@
 @import "../game/sounding.css";
 @import "../game/postcard.css";
 @import "../game/series.css";
+@import "../game/joycon.css";
 html,body{margin:0;background:#0c1a18;color:#f7edd4;overflow:hidden;height:100%;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 #stage{position:fixed;inset:0}
 canvas{display:block}

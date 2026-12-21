@@ -754,6 +754,7 @@ chartRoom.boot().then(()=>{
  stowLabels();$('ready').hidden=true;$('cover').hidden=false;$('toolbar').hidden=false;
  $('go').textContent='全線をスタート';$('lesson').disabled=$('launch').disabled=$('storm').disabled=$('night').disabled=$('fang').disabled=$('rail').disabled=false;
  last=performance.now();window.loaded=true;window.logbook.ready();harbour.offer();handset.showHelp();if($('crewOpen'))$('crewOpen').hidden=false;aftertide.boot();if(!aftertide.showing)crew.boot();
+ joyLink.start();
  window.removeEventListener('error',loadTrouble);
  if(!debug)requestAnimationFrame(frame)
 }).catch(loadTrouble);

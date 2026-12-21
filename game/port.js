@@ -45,17 +45,23 @@
  const motion={get matches(){return prefs.gentler}};
  const manual=by("manual"),theatre=by("cinema"),film=by("movie"),help=by("guide");
  let entry="intro",device=matchMedia("(pointer: coarse)").matches?"touch":"mouse",playable=false;
+ let keyboardTips=false;
  const descriptions={
   touch:["敵に指を置き、そのままなぞる。","画面を押し続ける。赤い口を狙おう。","矢印と同じ側の「左」「右」をタップ。射撃中は別の指でも押せます。","たまったら右下の汽笛をタップ。周りがスローに。","右上の一時停止から設定を変えられます。"],
   mouse:["マウスを動かして照準を合わせる。","左ボタンを長押し。赤い口を狙おう。","矢印が出た側を右クリック。A・D でも回避できます。","たまったらホイールを押し込むか Q でスロー。","P または Esc で一時停止。M で消音、F で全画面。"],
   keys:["I・J・K・L で上・左・下・右。Shift と一緒に押すと微調整。","Space を押し続ける。赤い口が弱点。","矢印に合わせ、A・D または ←・→ を押す。","ゲージがたまったら Q でスロー。","Tab で項目を選び Enter で決定。P または Esc で一時停止。M で消音。"],
+  joy:["ボタン面を上にして画面に向ける。右は R、左は L を押しながら微調整。","右は ZR、左は ZL を長押し。","スティックを左右に倒すか、SL で左、SR で右。","ゲージがたまったら右は X、左は ↑ でスロー。","画面中央を向けて右は Y、左は ← で照準をリセット。＋ または − で一時停止。右は A で決定、B で戻る。左は → で決定、↓ で戻る。"],
   pad:["右スティックで照準を動かす。LT・L2 で微調整。","RT・R2 を引き続ける。赤い口が弱点。","左スティックか十字キーを矢印と同じ側に倒す。","ゲージがたまったら X・□ でスロー。","標準配列に対応。A・× で決定、スタートで一時停止。"]
  };
  function input(k){
    device=k;
+   // Reading the Joy-Con guide alone should not change the usual tutorial.
+   if(k!=="joy")keyboardTips=k==="keys";
+   const settings=by("joySettings");
+   if(settings)settings.hidden=k!=="joy";
    const lines=descriptions[k].slice();
    if(k==="touch"&&prefs.raiseAim)lines[0]="指の少し上が照準です。敵の下をなぞろう。";
-   if(k!=="pad"&&prefs.lockFire)lines[1]=({keys:"Space",touch:"画面",mouse:"左ボタン"})[k]+"を一度押すと連射、もう一度で停止。";
+   if(k!=="pad"&&k!=="joy"&&prefs.lockFire)lines[1]=({keys:"Space",touch:"画面",mouse:"左ボタン"})[k]+"を一度押すと連射、もう一度で停止。";
    if(k==="touch"&&prefs.lockFire)lines[1]="タップで連射の開始・停止。指を滑らせると撃ったまま移動。";
    ["aimHelp","fireHelp","turnHelp","steamHelp","pauseHelp"].forEach((key,i)=>by(key).textContent=lines[i]);
    for(const b of list("[data-input]"))b.setAttribute("aria-pressed",String(k===b.dataset.input))
@@ -374,7 +380,7 @@
  }
  window.tidePort={
    prefs,records,guest,persistent,motion,clearScreen,lightData,startLight,mobileView,resource,
-   get keyboardTips(){return device==="keys"},
+   get keyboardTips(){return keyboardTips},
    mode(s){entry=s;if(manual.open)refresh()},
    ready(){
      playable=true;by("tickets").disabled=false;by("pickTrip").disabled=false;delete by("cover").dataset.loading;by("loadChoice").hidden=true;

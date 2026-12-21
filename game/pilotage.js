@@ -120,12 +120,12 @@ const mooring=(()=>{
     const pad=handset.aiming,touch=matchMedia('(pointer:coarse)').matches;
     $('lessonNumber').textContent=['操船教習　／　01　射撃','操船教習　／　02　迎撃','操船教習　／　03　回避','測量艇 17 号'][step];
     $('lessonVerb').textContent=['赤い灯りに 3 発当てよう','動く虫の赤い口を狙おう','右へ一度、舵を切ろう','出航！'][step];
-    const shoot=proLink.ready?(proLink.gyro?'傾けて狙い ZR で連射　／　Y で中央':'右スティックで狙い ZR で連射'):pad?'右スティックで狙い RT・R2 で連射':
+    const shoot=joyLink.ready?'ジャイロで狙い '+joyLink.name('fire')+' で連射　／　'+joyLink.name('center')+' で中央':proLink.ready?(proLink.gyro?'傾けて狙い ZR で連射　／　Y で中央':'右スティックで狙い ZR で連射'):pad?'右スティックで狙い RT・R2 で連射':
       window.tidePort.keyboardTips?(comfort.lockFire?'I J K L で狙い、Space で連射・停止':'I J K L で狙い、Space を長押し'):
       touch?comfort.raiseAim?(comfort.lockFire?'灯りの少し下をタップして連射':'灯りの少し下を長押し'):
         (comfort.lockFire?'灯りをタップして連射':'赤い灯りに指を置いたまま連射'):
       comfort.lockFire?'左クリックか Space で連射・停止':'マウスで狙い、左ボタンを長押し';
-    const steer=pad?'左スティックを右へ倒して戻す':touch?'下の「右」を 1 回タップ':'D か → を 1 回押す　／　下の「右」でも可';
+    const steer=joyLink.ready?'スティックを右へ　／　'+joyLink.name('right')+' でも可':pad?'左スティックを右へ倒して戻す':touch?'下の「右」を 1 回タップ':'D か → を 1 回押す　／　下の「右」でも可';
     $('lessonHow').textContent=[shoot,touch&&comfort.lockFire?'指を滑らせて口を狙おう　／　タップで停止':touch?'口を指で追いかける　／　練習中は安全':'撃ったまま口を追う　／　練習中は安全',steer,'赤信号を撃つと艇の耐久が 1 回復'][step]
  }
  function begin(){
