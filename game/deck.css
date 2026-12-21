@@ -1,0 +1,146 @@
+/* Cards use the same amber enamel and cream lettering as the railway lamps. */
+#extras{display:flex;align-items:center;gap:clamp(16px,1.9vw,40px);margin-top:clamp(12px,2.25vh,28px)}
+#extras button,.cabin button{appearance:none;display:inline-flex;align-items:center;justify-content:center;background:none;gap:.55em;border:0;line-height:1.3;cursor:pointer;color:#ffe0a0;white-space:nowrap;outline-color:#a9f9e1}
+#extras button{font-size:clamp(13px,1.04vw,19px);padding:.4em 0;letter-spacing:.079em;border-bottom:1px solid #eecf8259;text-shadow:0 1px 5px #041a16}
+#extras button:hover,#extras button:focus-visible{border-color:#fff;color:#fffaf1}
+#extras #entry{color:#8ff8d9;border-bottom-color:#87f8d599}
+#extras svg,.cabin svg{width:1.29em;height:1.29em;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#lesson b svg{display:block}#lesson:disabled b svg{display:none}
+#attribution{margin-top:clamp(10px,1.65vh,24px)}
+#musicOff{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);padding:10px;background:#0a221fef;color:#fff;pointer-events:none;z-index:9}
+#collision{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse 42% 89% at var(--bank,right) 56%,#f9531ccc,#d2461600),radial-gradient(ellipse at 50% 52%,transparent 50%,#9c291a92 83%,#551609e6)}
+#cover.wrecked .kicker{display:none}
+#cover.wrecked{background:linear-gradient(90deg,#100f0ef0 0%,#201310cd 26%,#33150c42 64%,#2a0b0759),radial-gradient(ellipse at 54% 44%,transparent 53%,#391008b3);animation:founder 1s ease-out both}
+#cover.wrecked #type{animation:lossIn .53s .38s cubic-bezier(.25,.9,.25,1) both}
+#cover.wrecked #sub strong{color:#ffb791}
+#wreck{display:flex;align-items:center;gap:1.3em;font-family:Consolas,'Yu Gothic',monospace}
+#wreck b{color:#ff9973;letter-spacing:.18em;font-size:clamp(19px,1.79vw,32px);border-left:.23em solid #ff8658;padding-left:.58em}
+#wreck span{color:#f7c4ab;font-size:clamp(11px,.94vw,16px);letter-spacing:.078em}
+body.foundered #stage{animation:lastKeel .88s ease-out both;transform-origin:50% 56%}
+@keyframes founder{0%,28%{opacity:0}70%{opacity:.97}100%{opacity:1}}
+@keyframes lossIn{0%{opacity:0;transform:translateY(17px)}100%{opacity:1;transform:none}}
+@keyframes lastKeel{0%{transform:scale(1)}10%{transform:scale(1.065) translate(-.9%,-1%) rotate(-1.12deg)}
+ 20%{transform:scale(1.052) translate(.41%,.78%) rotate(.86deg)}32%{transform:scale(1.07) translate(-.46%,.36%) rotate(-1.12deg)}
+ 49%{transform:scale(1.071) rotate(-1.46deg)}100%{transform:scale(1.123) translateY(1.35%) rotate(-3.55deg)}}
+@media(prefers-reduced-motion:reduce){body.foundered #stage,#cover.wrecked,#cover.wrecked #type{animation:none}}
+.cabin,.cabin *{touch-action:pan-y pinch-zoom}
+.cabin{box-sizing:border-box;color:#fff7df;background:linear-gradient(135deg,#14332e 0,#0b221f 29%,#071916 90%);border:1px solid #b7c89f5e;border-top:3px solid #f3ba55;box-shadow:0 24px 80px #0009;padding:0;width:min(91vw,636px);max-width:96vw;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;scrollbar-color:#49625a #0b221f;scrollbar-width:thin;font-size:clamp(13px,1.1vw,16px)}
+.cabin::backdrop{background-color:#011411a6;backdrop-filter:blur(5px)}
+.cabin[open]{animation:openChart .17s ease-out}
+.cabin button,.cabin a,.cabin svg{touch-action:manipulation}
+@keyframes openChart{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.wood{padding:clamp(18px,2.8vw,34px)}
+.logHead,.selector,.inputRow,.logFoot,.boardInfo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logHead{margin-bottom:1.35em}
+.logMark{display:flex;align-items:center;gap:10px;color:#f6c470;font:600 .75em/1.3 Consolas,monospace;letter-spacing:.22em;margin-bottom:.64em}
+.logMark i{display:inline-block;width:2.2em;border-top:2px solid #f6c470}
+.cabin h2{font:600 clamp(24px,2.4vw,36px)/1.23 "Yu Mincho","Hiragino Mincho ProN",serif;margin:0;color:#fffdf1;letter-spacing:.04em}
+.cabin .close{width:42px;height:42px;align-self:flex-start;border:1px solid #fff3cf55;color:#ffeac5;font:300 27px/1.2 Arial;outline-offset:2px}
+.cabin button:hover,.cabin button:focus-visible{color:#fff;background-color:#abc3ae26}
+.cabin button:disabled{opacity:.52;cursor:progress}
+.selector{flex-wrap:wrap;align-items:center;border-bottom:1px solid #fff2c93d}
+.routes,.spans{display:flex}
+.routes button{height:3.1em;position:relative;font-weight:700;padding:0 .96em;color:#c3cec4}
+.routes button:first-child{padding-left:.36em}
+.routes button[aria-pressed=true]{color:#ffd17c}
+.routes button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#ffbf54}
+.spans{padding:2px;background:#041511aa;gap:1px}
+.spans button{padding:.41em .88em;letter-spacing:.05em;font-size:.88em;color:#aec6bd}
+.spans button[aria-pressed=true]{background:#25473f;color:#fff6cd}
+.boardInfo{padding:.6em .1em .64em;color:#c4d5c6;font-size:.82em}
+#refresh{color:#e0ddc1;padding:6px 0 6px .6em}
+#scroller{border-block:1px solid #deeec526;min-height:105px;max-height:42vh;max-height:42dvh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#527366 #0b201e}
+#logForm:not([hidden])~#scroller{max-height:26vh}
+#entries{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+#entries td,#entries th{padding:.79em .35em;text-align:right;white-space:nowrap;font-weight:600}
+#entries th{position:sticky;top:0;background:#17342f;color:#cad8c5;letter-spacing:.08em;font-size:.81em;z-index:1}
+#entries th:nth-child(1),#entries td:nth-child(1){width:11%;text-align:center}
+#entries th:nth-child(2),#entries td:nth-child(2){text-align:left;width:39%}
+#entries th:nth-child(3),#entries td:nth-child(3){width:26%}
+#entries th:last-child,#entries td:last-child{padding-right:.68em}
+#entries td{border-bottom:1px solid #bde1c716;font-family:Consolas,Meiryo,monospace}
+#entries td:nth-child(2){font-family:"Yu Gothic",Meiryo,sans-serif;white-space:normal;overflow-wrap:anywhere;letter-spacing:.015em}
+#entries td:nth-child(3){font-size:1.095em;color:#ffdc96}
+#entries tr[data-prize="1"] td:first-child{color:#041b17;background:#ffc05b}
+#entries tr[data-prize="2"] td:first-child{color:#d9faf6;background:#60858055}
+#entries tr[data-prize="3"] td:first-child{color:#fcbb86;background:#c6753630}
+#entries tr[data-own]{background:#64f9ca17;box-shadow:inset 0 0 0 1px #8beac379}
+#entries .beyond td{border-top:3px double #79bd9b}
+#entries small,#entries em{display:inline-block;font:650 10px/1.25 "Yu Gothic",Meiryo,sans-serif;margin-left:.55em;color:#86f0ce}
+#entries em{color:#fdd591}
+#noEntries{color:#d9e3cf;line-height:1.65;text-align:center;font-size:.93em;margin:2.1em .5em}
+#privacy,#policy{margin:.81em 0 0;font-size:clamp(11px,.85em,14px);line-height:1.73;color:#b6c9bc}
+#logNote{margin:.34em 0 .85em;font-size:.91em;line-height:1.58;color:#99f8d3;overflow-wrap:anywhere;user-select:text}
+#logNote.problem{color:#ffb48b}
+.logFoot{justify-content:flex-start;gap:.9em;flex-wrap:wrap}
+.logFoot button{padding:.53em 0 .33em;font-size:.87em;margin-top:.71em}
+.logFoot #remove{margin-left:auto;color:#eab9a1}
+#nameCaption{display:block;color:#ffdf9b;font-weight:650;font-size:.93em;letter-spacing:.033em;margin-bottom:.6em}
+.inputRow input{font-size:max(16px,1em);font-family:inherit;user-select:text;-webkit-user-select:text;min-width:0;flex:1;height:46px;padding:0 1em;border:1px solid #9dc3ad88;outline-color:#96ebc3;border-radius:0;color:#f9f8ea;background:#041714}
+.inputRow input::placeholder{color:#a5b8ac}
+.cabin .gold{height:46px;padding:0 1.16em;color:#0b241d;background:#ffbe50;letter-spacing:.06em}
+.cabin .gold:hover,.cabin .gold:focus-visible{color:#091815;background:#fee2a6}
+#confirmRemove{background:#4b251d78;border:1px solid #ffc4a254;margin-top:.74em;padding:1em;font-size:.9em}
+#confirmRemove p{margin:0 0 .59em;color:#ffd5b4}
+#confirmRemove button{padding:.5em .77em}
+#yesRemove{color:#ff987a}
+#cinema{width:min(92vw,1160px,calc((94dvh - 80px) * 1.7778));max-height:96dvh}
+#cinema header{padding:12px 18px;margin:0;align-items:center}
+#cinema h2{font-size:clamp(19px,1.79vw,31px)}
+#cinema small{font:550 12px "Yu Gothic",Meiryo,sans-serif;letter-spacing:.09em;color:#ffdc94}
+#cinema video{display:block;width:100%;aspect-ratio:16/9;background:#040b09;touch-action:auto}
+#movieFail{padding:0 1em}.cabin a{color:#ffd37b}
+@media (max-width:620px){
+ #extras{gap:3.8vw;margin-top:1.4vh}
+ #extras button{font-size:clamp(10px,2.98vw,14px);gap:.42em;letter-spacing:.035em}
+ #cover.results #extras{gap:3vw}#cover.results #extras button{font-size:clamp(10px,2.95vw,14px)}
+ #cover.results #entry svg{display:none}
+ .cabin{font-size:13px;width:94vw}
+ .wood{padding:16px}
+ .routes button{padding:0 .65em}.spans button{padding:.49em .67em}
+ #entries{font-size:clamp(11px,3.31vw,14px)}
+ #entries td{padding:.89em .18em}
+ #entries em{display:block}
+ #entries th:nth-child(2),#entries td:nth-child(2){width:36%}
+ #entries th:nth-child(3),#entries td:nth-child(3){width:25%}
+ #entries th:last-child,#entries td:last-child{padding-right:.45em}
+ #register .close{height:37px;width:37px}
+ .logMark{font-size:10px}
+ #cover{padding-bottom:max(env(safe-area-inset-bottom),6vh)}
+}
+@media (max-height:670px) and (orientation:landscape){
+ #title{font-size:min(12.3vh,9vw);margin:.05em 0 .17em}#cover.results #title{font-size:10.4vh}
+ #extras{margin-top:1.38vh;gap:2.82vw}#extras button{font-size:clamp(10px,2.9vh,14px);padding:.35em 0}
+ #cover.results #passage,#passage{margin-top:2.75vh}
+ #attribution{margin-top:1.53vh}#wreck b{font-size:4.6vh}#wreck span{font-size:max(9px,2.71vh)}
+ #type #control,#cover.results #control{margin-top:1.48vh;line-height:1.54}
+ .cabin{max-height:94dvh}
+ .wood{padding:14px 23px}
+ .logHead{margin-bottom:.4em}.logMark{display:none}
+ .cabin h2{font-size:23px}
+ #register .close{width:34px;height:34px}
+ #register .selector{flex-wrap:nowrap}
+ .boardInfo{padding:0}
+}
+@media (max-height:355px) and (orientation:landscape){
+ #passage button,#passage #lesson{min-height:32px;padding:.48em .91em}
+ #cover.results #manifest{margin-top:.2em}
+ #cover.results #manifest b{display:inline;margin-left:.45em}
+ #cover.results #extras button{padding:.15em 0}
+ #type .kicker{font-size:10px}#control{font-size:10px}
+}
+#type .kicker,#sub,#manifest,#attribution,#control{pointer-events:none}
+@media (max-height:445px) and (orientation:portrait){
+ #cover{overflow:auto;align-items:flex-start;padding-top:45px;pointer-events:auto}
+ #cover *{touch-action:pan-y}
+}
+
+#rankTools,#rankSearch,#rankPages{display:flex;align-items:center;gap:6px}
+#rankTools{justify-content:space-between;flex-wrap:wrap;margin:0 0 10px}
+#rankSearch{flex:1;min-width:148px}
+#rankQuery{width:min(190px,100%);min-width:0;max-width:220px;padding:7px 9px;background:#081d1c;border:1px solid #51776c;border-radius:4px;color:#f8f2dc;font-size:16px;user-select:text;touch-action:auto}
+#rankQuery::placeholder{color:#a1c0b6}
+#rankTools button{white-space:nowrap;font-size:13px;padding:7px 10px;min-height:36px}
+#rankPages span{font:600 13px/1.2 sans-serif;color:#bad3c6}
+#rankPages[hidden],#logForm:not([hidden])~#rankTools{display:none}
+@media(max-width:540px){#rankTools button{padding-inline:6px}#rankSearch{min-width:130px}#rankTools{gap:4px}#rankPages{gap:3px}#entries td:first-child{padding-inline:0;font-size:12px}}

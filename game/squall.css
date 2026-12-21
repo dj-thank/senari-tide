@@ -1,0 +1,79 @@
+#where #pace{display:flex;gap:.621em;align-items:center;width:max-content;margin-bottom:.734em;background:#082622d9;color:#fffbe6;font:650 clamp(11px,.954vw,18px)/1.42 'Yu Gothic',Meiryo,sans-serif;letter-spacing:.028em;padding:.25em .75em .23em .69em;border-left:2px solid #72ffd5;border-radius:0 4px 4px 0}
+#pace #margin{font:700 1.32em/1.15 Consolas,'Yu Gothic',sans-serif;letter-spacing:0;color:#95ffdc}
+#where #pace[data-behind=true]{border-color:#ffb474}
+#where #pace[data-behind=true] #margin{color:#ffca89}
+@media (max-width:520px),(max-height:480px){#where #pace{font-size:10px;gap:.28em;letter-spacing:0;margin-bottom:.48em;padding:.19em .45em}}
+#passage #fang{
+ display:flex;align-items:center;justify-content:center;gap:.432em;color:#ffdfab;letter-spacing:.058em;
+ background:linear-gradient(120deg,#542112f7,#2c1d16ec);box-shadow:inset 0 0 0 1px #f4a264c9
+}
+#passage #fang svg{width:1.68em;height:1.04em;fill:#ffb35b}
+#cover[data-primary]:not(.results) #lesson{padding-inline:1.29em;border:1px solid #e8d8b782;background:#14251ee8;color:#ffedcc;font-size:clamp(13px,1.28vw,24px);letter-spacing:.05em}
+#cover[data-primary]:not(.results) #lesson b{display:none}
+#cover[data-primary]:not(.results) #lesson:hover{background:#344536;color:white}
+#cover[data-primary]:not(.results) #passage button:first-child{font-size:clamp(16px,1.47vw,28px);letter-spacing:.07em;gap:.41em;justify-content:center;padding:.74em 1.46em;box-shadow:0 2px 16px #091b1c75;color:#102222;background:#ffc250}
+#cover[data-primary="night"]:not(.results) #passage #night{background:#a2ece0}
+#cover[data-primary]:not(.results) #passage button:first-child svg{fill:currentColor}
+#cover[data-primary]:not(.results) #passage button:first-child:hover{background:#fff1cb}
+#cover[data-primary]:not(.results) #passage button:first-child:after{content:"で出航";margin-left:-.41em}
+#cover[data-primary="fang"]:not(.results) #passage #fang:after{content:"の瀬へ"}
+#cover[data-trip="fang"] #fang{box-shadow:inset 0 0 0 2px #ffda86,0 0 1.3em #e36d1745;background:linear-gradient(125deg,#913f1b,#512217)}
+#cover[data-trip="night"] #night{box-shadow:inset 0 0 0 2px #98e8e9,0 0 1.3em #1ba8bd45}
+#cover[data-trip="fang"] .kicker b{background:#fd9152}
+#cover[data-trip="night"] .kicker b{background:#9deff8}
+#passage #fang:hover,#passage #fang:focus-visible{color:white;background:#9a4622}
+#courses span[data-hint="3"] b{color:#bdece6}
+#courses span[data-hint="4"] b{color:#ffca86}
+#reserve{font:700 clamp(11px,1vw,17px)/1.5 'Yu Gothic','Meiryo',sans-serif;letter-spacing:.035em;margin-top:.654em;display:flex;gap:.537em;text-shadow:0 1px 3px #07180e}
+#reserve strong{display:block;border-left:.2em solid currentColor;padding:.203em .613em .187em;border-radius:1px 3px 3px 1px;white-space:nowrap}
+#rShell{color:#ffc76e;background:linear-gradient(90deg,#311b0df2,#231911bb)}
+#rGuard{color:#92ffe1;background:linear-gradient(90deg,#072822ee,#07221cba)}
+#boss #bigName{position:relative;background:#071516bc;padding:.172em .89em .186em 1.063em;border-radius:3px}
+#boss #express{display:inline-flex;align-items:center;gap:.55em;border-radius:0 0 4px 4px;letter-spacing:.052em;padding:.29em .814em .292em;background:#102321dc;color:#ffe09a;font:700 clamp(12px,1.02vw,19px)/1.36 'Yu Gothic',Meiryo,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#express:before{content:"";display:inline-block;width:1.13em;height:.63em;transform:skew(-21deg);box-sizing:border-box;border-left:.14em solid currentColor;border-right:.44em solid currentColor;padding-inline:.14em;background:currentColor content-box}
+#boss i{height:6px;margin:.611em auto 0;box-shadow:0 0 0 1px #0f180f96}
+#boss #plates{background:linear-gradient(to right,#f09d44,#ffa466 76%,#ff874b)}
+#ticketBook #voucher[data-ink="4"]{--paper:#eed5b6;--ink:#562818;--fine:#b1886b}
+@media(max-width:1110px){
+ #cover:not(.results) #passage{gap:.89vw}
+ #cover:not(.results) .alt{padding-inline:1.16em}
+ #cover:not(.results) #lesson{gap:1.71em}
+}
+@media (orientation:portrait){
+ #cover[data-trip="fang"]:not(.results),#cover[data-trip="night"]:not(.results){background:linear-gradient(0deg,#021515f2 3%,#051a17d9 42%,#0b17178c 62%,#0c171600 78%)}
+ #cover[data-trip="fang"] #title,#cover[data-trip="night"] #title{text-shadow:0 3px 12px #0218139f}
+ #reserve{font-size:10px;gap:4px;flex-direction:column;align-items:flex-start}
+ #reserve strong{padding:.1em .5em}
+ #hud .scores #chain{top:4.49em;left:calc(100% + 7px);font-size:13px}
+ #cover:not(.results) #passage{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:86vw}
+ #cover:not(.results) #passage #lesson{grid-column:1/-1;display:flex;justify-content:space-between;padding-inline:1.5em}
+ #cover[data-primary]:not(.results) #passage button:first-child{grid-column:1/-1;min-height:46px;font-size:clamp(15px,4vw,19px)}
+ #cover[data-primary]:not(.results) #passage #lesson{grid-column:auto;justify-content:center;padding:.6em .19em;min-height:41px;letter-spacing:0;font-size:clamp(12px,3.13vw,16px)}
+ #passage #fang,#passage #night,#passage #launch,#passage #storm{padding:.6em .27em;min-width:unset;min-height:41px;font-size:clamp(12px,3.203vw,16px);gap:.224em}
+ #passage #fang svg{width:1.392em}
+ #cover:not(.results) #courses{display:grid;grid-template-columns:auto auto;column-gap:.45em;max-width:86vw;font-size:clamp(10px,2.74vw,14px);letter-spacing:0}
+ #cover:not(.results) #courses span+span:before{display:none}
+ #cover:not(.results) #courses span:first-child{grid-column:1/-1}
+ #hud #boss i{height:4px;width:34vw}
+ #hud #boss{top:14.2%;font-size:12px}
+}
+@media (max-width:630px){
+ .cabin .routes button{padding-inline:.57em;font-size:.971em;letter-spacing:.02em}
+ .cabin .routes button:first-child{padding-left:.081em}
+}
+@media (max-width:405px){
+ #register .switches{flex-wrap:wrap}
+ #register .routes button{padding-inline:.374em;font-size:.921em;letter-spacing:0}
+ #register .spans button{font-size:.918em;padding-inline:.476em}
+}
+@media (max-height:550px) and (orientation:landscape){
+ #cover:not(.results) #passage{gap:.789vw}
+ #cover[data-primary]:not(.results) #passage button:first-child{padding:.65em 1.145em;font-size:clamp(12px,3.531vh,17px)}
+ #cover[data-primary]:not(.results) #passage #lesson{font-size:clamp(12px,3.051vh,17px);padding-inline:.726em}
+ #passage #fang,#passage #night,#passage .alt{padding-inline:.791em;min-width:unset}
+ #cover:not(.results) #courses{letter-spacing:.014em;font-size:clamp(9px,1.315vw,12.5px)}
+ #courses span+span:before{margin-inline:.47em}
+ #hud #boss i{height:4px}#boss #bigName{font-size:.922em}
+ #reserve{font-size:10px;gap:4px}
+ #reserve strong{padding:.091em .412em}
+}

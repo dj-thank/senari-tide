@@ -1,0 +1,93 @@
+#headingLine{display:flex;align-items:center;white-space:nowrap}
+#stamp{display:grid;place-content:center;gap:.035em;width:1.9em;aspect-ratio:1;line-height:1.04;text-align:center;margin-left:.53em;border:.053em solid currentColor;color:#99e2cf;border-radius:50%;box-shadow:inset 0 0 0 .061em #0b1917,inset 0 0 0 .083em currentColor;font-size:clamp(27px,min(3.8vw,6.84vh),72px);transform:rotate(-13deg);background:#071a176b;animation:punch .51s ease-out}
+#stamp[data-great="true"]{color:#ffda85}
+#stamp small{font-size:.249em;letter-spacing:.02em;line-height:1.1;font-weight:700}
+#stamp b{font:700 1em/1.015 Georgia,"Yu Mincho",serif}
+@keyframes punch{0%,32%{opacity:0;transform:scale(1.74) rotate(-28deg)}63%{opacity:1;transform:scale(.92) rotate(-13deg)}91%{transform:scale(1.035) rotate(-13deg)}}
+#ticketBook{width:min(91vw,626px)}
+#ticketBook .wood{padding:clamp(18px,2.23vw,30px)}
+#ticketBook .logHead{margin-bottom:.64em}
+#punchTotal{white-space:nowrap;margin-left:auto;color:#ffdf96;font-size:.93em;font-weight:600;letter-spacing:.065em}
+#tripOptions{border-bottom:1px solid #c6e8d43b}
+#ticketBook #tripOptions button{padding:.55em 1.2em;font-size:.97em}
+#ticketBook #tripOptions button:first-child{padding-left:.42em}
+#voucher{position:relative;display:flex;width:100%;margin:1.19em 0;--paper:#efdeb4;--ink:#28544c;color:var(--ink);background-color:var(--paper);background-image:repeating-radial-gradient(ellipse at left top,transparent,transparent 3px,#753c0b0a 3px,#753c0b0a 4px);box-shadow:0 6px 14px #020f118b;overflow:hidden;font-size:clamp(11px,1.16vw,15px);border-radius:3px}
+#voucher:before,#voucher:after{content:'';position:absolute;right:calc(22% - .55em);height:1.1em;width:1.1em;border-radius:50%;background:#0a221f}
+#voucher:before{top:-.55em}#voucher:after{bottom:-.55em}
+#voucher[data-ink="1"]{--ink:#405735;--paper:#e1e2bd}
+#voucher[data-ink="2"]{--ink:#6d362d;--paper:#eed5b2}
+#voucher[data-ink="3"]{--ink:#254257;--paper:#c6dadd}
+#voucher .paperFace{display:flex;width:78%;flex-direction:column;justify-content:space-between;padding:1.14em 1.27em .83em}
+#voucher .issued{display:flex;align-items:center;justify-content:space-between;letter-spacing:.2em;font-size:.85em;font-weight:700;border-top:2px solid currentColor;padding-top:.47em;line-height:1.23;white-space:nowrap}
+#voucher .trip{display:flex;align-items:center;gap:.64em;margin:.54em 0 .05em;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.74em;line-height:1.19;font-weight:700;white-space:nowrap}
+#voucher .trip i{position:relative;flex:1;height:1px;background:currentColor}
+#voucher .trip i:after{content:'';position:absolute;right:-1px;top:calc(50% - 4px);border-left:8px solid;border-block:4px solid transparent}
+#voucher .engraving svg{width:100%;height:auto;display:block;fill:currentColor;stroke:none}
+#voucher .stub{width:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1px dashed currentColor;gap:.88em;font-weight:700;letter-spacing:.14em;font-size:.98em}
+#voucher .stub small{white-space:nowrap}
+#gradeTop{font:700 2.66em/1.44 Georgia,serif;border:2px solid currentColor;aspect-ratio:1;text-align:center;letter-spacing:0;border-radius:50%;color:#ac3b27;transform:rotate(11deg);box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px currentColor}
+#gradeTop.unissued{opacity:.43;color:var(--ink);transform:none}
+#folio{font:600 .72em/1.2 Consolas,monospace;letter-spacing:.07em}
+#sealList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.91em .73em;padding:.217em 0}
+.stampSlot{display:flex;align-items:center;gap:.77em;font-size:.95em;line-height:1.63}
+.stampSlot span{display:block;position:relative}
+.stampSlot b{color:#e1e8db;letter-spacing:.056em;display:block;font-weight:700}
+#sealList .stampSlot svg{width:3.24em;height:3.24em;stroke:#90b5af;flex-shrink:0;opacity:.57;stroke-width:1.97;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2.1 2.6}
+#sealList .stamped svg{opacity:1;stroke:#ffce76;transform:rotate(-11deg);stroke-dasharray:none}
+#sealList .stamped b{color:#ffdf99}
+.stampSlot em{font-size:.76em;font-style:normal;color:#91f4da;margin-left:.67em}
+.stampSlot small{display:block;line-height:1.59;color:#bfcec8;font-size:.878em}
+.stampSlot i{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#terms{margin:1.28em 0 .16em;color:#bfd0c0;line-height:1.74;font-size:.86em}
+#ticketBook footer{display:flex;align-items:center;gap:1.25em;margin-top:1.21em}
+#ticketBook #travel{min-width:11.35em}
+#nextTrip{font-size:.87em;line-height:1.6;color:#fbe8c1}
+@media(max-width:590px){
+ #cover.results #extras{flex-wrap:wrap;gap:.07em 3.4vw;max-width:91vw}
+ #cover.results #extras #entry{font-size:3.05vw}
+ #voucher .paperFace{padding:1.13em 1em .71em}
+ #voucher .trip{font-size:1.55em}
+ #voucher .issued{font-size:.84em;letter-spacing:.035em}
+ #voucher .stub{font-size:.96em;gap:.69em}
+ .stampSlot{gap:.49em;font-size:clamp(11px,3.14vw,13px)}
+ #sealList .stampSlot svg{width:2.76em;height:2.76em}
+ #ticketBook #tripOptions button{height:2.92em;padding-inline:1.12em}
+ #sealList{gap:1.016em .46em}
+ #ticketBook footer{gap:1em}#ticketBook #travel{min-width:10.37em;padding:0 .86em}
+ #cover.results #headingLine #title{font-size:min(12.3vw,58px)}
+ #stamp{font-size:min(6.43vw,31px)}
+ #tripOptions{justify-content:space-between}
+}
+@media(max-width:399px){
+ #ticketBook .wood{padding:15px}
+ #ticketBook .logMark{font-size:8px;letter-spacing:.08em;white-space:nowrap}
+ #ticketBook .logHead{gap:6px}
+ #punchTotal{font-size:11px;letter-spacing:0}
+ #voucher .stub{font-size:.84em}
+ #voucher .issued{font-size:.76em}
+ #ticketBook #tripOptions button{padding-inline:.78em}
+ #sealList .stampSlot svg{width:2.47em;height:2.47em}
+ #sealList .stampSlot{gap:.47em}
+ #ticketBook footer{gap:.88em}
+ #ticketBook #travel{height:42px}
+ #terms{margin-top:.98em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #ticketBook{max-height:93vh}
+ #ticketBook .wood{padding:14px 19px}
+ #ticketBook .logHead{margin:0}
+ #ticketBook .logHead .logMark{display:none}
+ #ticketBook #tripOptions button{height:2.38em}
+ #ticketBook .logHead h2{font-size:1.44em}
+ #ticketBook #voucher{width:48%;margin:1em 0 0;float:left}
+ #ticketBook #sealList{grid-template-columns:1fr 1fr;float:right;width:49%;font-size:11.5px;margin-top:.9em}
+ #ticketBook .stampSlot{flex-direction:column;text-align:center;line-height:1.35;gap:.38em}
+ #sealList .stampSlot svg{width:2em;height:2em}
+ #ticketBook #terms{clear:both;padding-top:.584em;margin:0;font-size:.816em}
+ #ticketBook footer{margin-top:.77em}
+ #ticketBook #travel{height:37px}
+ #ticketBook #voucher .issued{font-size:.68em;letter-spacing:.07em}
+ #ticketBook #voucher .stub{font-size:.79em}
+ #cover.results #extras{gap:2.43vw}
+}
+@media(prefers-reduced-motion:reduce){#stamp{animation:none}}

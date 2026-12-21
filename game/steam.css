@@ -1,0 +1,83 @@
+body.arrival #hud{opacity:0;transition:opacity .66s ease}
+body.arrival #hud, body.arrival #hud *{pointer-events:none}
+body.arrival #stage{cursor:default}
+/* The brass and enamel pressure dial belongs with the chart, not the sight. */
+#passage #night{display:flex;gap:.45em;align-items:center;justify-content:center;background:linear-gradient(123deg,#0c2c31f5,#091824d9);color:#c2f7f3;box-shadow:inset 0 0 0 1px #91d5da99}
+#passage #night svg{width:1.05em;height:1.05em;color:#a4e9e5}
+#passage #night:hover,#passage #night:focus-visible{background:#276472;color:white}
+#courses{display:flex;gap:.345em 0;flex-wrap:wrap}
+#courses span{white-space:nowrap}
+#courses span+span:before{content:'／';opacity:.66;margin:0 .68em}
+#courses span:last-child b{color:#bdece6}
+@media(max-width:720px) and (orientation:portrait){
+ #cover:not(.results) #courses{display:grid;grid-template-columns:1.15fr 1fr;row-gap:.13em;font-size:clamp(10px,2.79vw,14px)}
+ #courses span+span:before{display:none}
+}
+#chain{left:108%;bottom:auto;top:.1em;font:700 clamp(15px,1.47vw,26px)/1.3 Consolas,'Yu Gothic',sans-serif;color:#ffcf70;letter-spacing:.035em;white-space:pre;text-shadow:1px 1px 3px #021311,0 0 9px #001413;transition:color .09s,transform .11s;transform-origin:left center}
+#chain:not(:empty):after{content:'';display:block;margin-top:.31em;height:2px;background:currentColor;transform:scaleX(var(--hold,1));transform-origin:left}
+#chain.kick{transform:scale(1.136);color:#f9ffe0}
+#whistle{position:absolute;right:3%;bottom:9.5%;z-index:2;display:flex;align-items:center;justify-content:center;gap:.53em;font-size:clamp(12px,1.02vw,18px);line-height:1;letter-spacing:.062em;padding:.34em .72em .34em .28em;border-radius:4em .28em .28em 4em;color:#ffdc9f;background:linear-gradient(100deg,#081c1af5,#061c1cbf);box-shadow:inset 0 0 0 1px #e7e7b33d;text-shadow:0 1px 4px #051110;cursor:help}
+#hud.moored #whistle{display:none}
+#whistle svg{display:block;width:3.67em;height:3.67em;filter:drop-shadow(0 0 6px #1118)}
+#whistle kbd{padding:.28em .43em .26em;min-width:1.77em;line-height:1.04;letter-spacing:0;box-shadow:inset 0 0 0 1px #f1deae96;border-radius:.3em;white-space:nowrap;font:700 .98em/1.1 Consolas,'Yu Gothic',sans-serif}
+#whistle strong{font-weight:750;white-space:nowrap}
+#whistle[data-phase="full"]{color:#ffe499;cursor:pointer;background:linear-gradient(90deg,#201706f1,#513414ea);box-shadow:inset 0 0 0 1px #ffcf74cc,0 0 19px #ffc54c3e}
+#whistle[data-phase="full"] kbd{color:#271a0b;background:#ffd172;text-shadow:none}
+#whistle[data-phase="full"] svg{color:#ffbd41}
+#whistle[data-phase="open"]{color:#97ffde;background:#052321f5;box-shadow:inset 0 0 0 1px #7dffe4aa}
+#whistle[data-phase="open"] kbd{display:none}
+#steamTip{display:none;position:absolute;bottom:115%;right:0;white-space:nowrap;font-weight:700;font-size:1.06em;text-shadow:0 1px 3px #001;letter-spacing:.057em}
+#whistle.call #steamTip{display:block}
+#whistle.call svg{animation:valve 1.25s ease-in-out 3}
+@keyframes valve{50%{filter:brightness(1.41) drop-shadow(0 0 6px #ffc87588)}}
+@media(max-height:540px){
+ #whistle{font-size:11px;bottom:10.3%;min-height:44px}
+ #whistle svg{width:3.38em;height:3.38em}
+ #chain{font-size:13px}
+}
+@media(pointer:coarse){
+ #whistle{bottom:9%;padding:.13em .68em .13em .21em;min-height:46px}
+ #whistle kbd{display:none}
+ #hud:has(#turn:not([hidden])) #whistle{bottom:1.7%;right:3.4%}
+ #hud:has(#turn:not([hidden])) #whistle #steamTip{display:none}
+ #hud:has(#turn:not([hidden])) #signalCount{visibility:hidden}
+}
+@media(max-aspect-ratio:1/1){
+ #chain{top:3.99em;left:0;font-size:14px}
+ #whistle{bottom:9.4%;right:3.2%}
+ #hud:has(#turn:not([hidden])) #whistle{bottom:3%;right:3.2%}
+ #hud:has(#turn:not([hidden])) #signalCount{visibility:hidden}
+ #whistle #steamTip{display:none}
+}
+@media(max-width:630px) and (orientation:portrait){
+ #cover:not(.results) #passage{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:86vw}
+ #cover:not(.results) #passage #lesson{grid-column:1/-1;display:flex;justify-content:space-between;padding-inline:1.6em;font-size:clamp(15px,4.04vw,18px)}
+ #passage #night,#passage #launch,#passage #storm{padding:.58em .77em;min-height:42px}
+ #type #courses{max-width:86vw;letter-spacing:0;font-size:clamp(9px,2.71vw,12px);text-wrap:balance}
+ #cover:not(.results){padding-bottom:min(8vh,72px)}
+ #whistle svg{width:3.3em;height:3.3em}
+ #whistle{font-size:11px}
+}
+@media(max-width:630px) and (orientation:portrait) and (max-height:700px){
+ #cover:not(.results){padding-bottom:4.85vh}
+ #type #courses{margin-top:.7em}
+ #type #courses+#control{margin-top:.77em}
+ #cover:not(.results) #passage{margin-top:2.1vh}
+ #cover:not(.results) #title{font-size:min(15vw,9vh)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #passage #night{min-width:66px;padding:.6em .78em}
+ #cover:not(.results) #passage{gap:1.1vw}
+ #type #courses{font-size:clamp(9px,min(2.7vh,1.56vw),12px)}
+}
+@media(max-aspect-ratio:1/1){
+ #hud #whistle,#hud:has(#turn:not([hidden])) #whistle{bottom:max(2.86%,env(safe-area-inset-bottom) + 3px);right:3.47%}
+ #hud #notice,#hud #notice.ambush{bottom:max(11.7%,70px + env(safe-area-inset-bottom));padding:.38em .84em;font-size:clamp(11px,3.21vw,17px);letter-spacing:.014em}
+ #hud #signalCount{left:35%;bottom:max(4.9%,env(safe-area-inset-bottom) + 13px);right:auto;font-size:clamp(10px,2.7vw,16px);letter-spacing:.03em}
+ #hud #where{bottom:max(4.93%,env(safe-area-inset-bottom) + 15px)}
+ #hud #run{bottom:max(3.5%,env(safe-area-inset-bottom) + 7px)}
+ #hud:not(.moored):has(#turn:not([hidden])) #signalCount{visibility:visible}
+ #hud #turn{bottom:max(16%,80px + env(safe-area-inset-bottom))}
+ #whistle.call #steamTip{display:none}
+}
+@media(prefers-reduced-motion:reduce){#whistle.call svg{animation:none}#chain{transition:none}}

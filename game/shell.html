@@ -1,0 +1,89 @@
+<div id="crossingLoad" hidden role="status" aria-live="polite">
+  <div><span id="boardingPlace">小浦駅</span><b id="crossingLine">水路を確認中</b><i><em></em></i></div>
+</div><div id="glass"></div><div id="bankShade" aria-hidden="true"></div><div id="hud" hidden>
+ <div class="scores"><em id="chain"></em><b id="score">000000</b><div id="lives"></div><div id="hullLevel">艇の耐久　8 / 8</div><div id="reserve" hidden><strong id="rShell"></strong><strong id="rGuard"></strong></div></div>
+ <div id="where"><div id="pace" hidden>完走ベスト比 <b id="margin"></b></div><small>瀬鳴島　／　旧軽便線</small><span id="site">小浦駅</span></div>
+ <div id="run"><i id="timeline"></i><i class="stop" style="left:15.6%"></i><i class="stop" style="left:41%"></i><i class="stop" style="left:66.8%"></i><i class="stop" style="left:90.3%"></i></div>
+ <div id="boss" hidden><span id="bigName">潮招き</span><i><span id="plates"></span></i><strong id="express" hidden>特急</strong></div>
+ <div id="notice" hidden></div>
+ <div id="signalCount"></div>
+ <div id="radioLine" hidden><span>無線</span><span id="transmission"></span></div>
+ <div id="sustained" hidden>連射中</div>
+ <button type="button" id="whistle" hidden title="赤い口の撃破と回避で充填。Q またはタップで周囲をスローに">
+  <span id="steamTip">汽笛でスロー</span>
+  <svg viewBox="0 0 56 56" aria-hidden="true">
+   <circle cx="28" cy="28" r="26" fill="#061817" stroke="currentColor" stroke-width=".95"/>
+   <path d="M11.82 39.76A20 20 0 1 1 44.18 39.76" opacity=".35" stroke-width="4" pathLength="100" stroke="currentColor" fill="none"/>
+   <path id="steamArc" d="M11.82 39.76A20 20 0 1 1 44.18 39.76" stroke-width="4" stroke-linecap="round" pathLength="100" stroke="currentColor" fill="none"/>
+   <path d="M13 37A17.5 17.5 0 1 1 43 37" pathLength="121" stroke-dasharray="1 9" stroke="#f6f1cd" opacity=".84" stroke-width="3" fill="none"/>
+   <path id="needle" d="M28 11l2 17-2 5-2-5z" fill="#fff4c2"/>
+   <circle cx="28" cy="28" r="2.8" fill="currentColor" stroke="#10231b"/>
+   <path fill="none" stroke="currentColor" stroke-width="1.4" d="M21 40h14m-12 0v-5h10v5m-8-7h6"/>
+  </svg>
+  <strong id="gaugeWord">汽笛</strong><kbd id="gaugeKey">Q</kbd>
+ </button>
+ <div id="lessonLine" hidden><small id="lessonNumber"></small><strong id="lessonVerb"></strong><span id="lessonHow"></span></div>
+ <button id="skip" type="button" hidden>練習を飛ばす</button>
+ <div id="turn" hidden>
+   <button type="button" id="port" aria-label="左に舵を切る">左</button>
+   <div id="turnInfo"><strong id="turnWay"></strong><span id="turnText" role="status"></span><i id="turnLife"></i></div>
+   <button type="button" id="starboard" aria-label="右に舵を切る">右</button>
+ </div>
+ </div>
+ <canvas id="fx"></canvas>
+ <div id="collision" aria-hidden="true"></div>
+ <section id="transferScene" aria-labelledby="nextStop" hidden>
+ <div class="stripContent">
+  <div class="stripKicker"><span id="clearedLeg"></span><b id="throughPoints"></b></div>
+  <div class="trackLine" aria-hidden="true"><b>小浦</b><i></i><b>黒鉄の瀬</b><i></i><b>雨代</b><i></i><b>夕凪</b><i></i><b>汐待</b></div>
+  <h2 id="nextStop"></h2>
+  <p id="journeyHint"></p>
+  <div class="stripActions"><button type="button" id="boardNow"><span id="boardWhen">次へ進む</span></button><button type="button" id="waitHere">ここで待つ</button></div>
+ </div>
+</section>
+<div id="cover" data-loading="true">
+ <div id="type"><div id="wreck" hidden><b>GAME OVER</b><span>艇の耐久　0 / 8</span></div><div class="kicker"><b></b>瀬鳴島　・　水没線<small id="guestBadge" hidden>ゲスト</small></div>
+ <div id="headingLine"><h1 id="title">潮の終点</h1><div id="stamp" hidden><small>乗 船 印</small><b id="seal"></b></div></div>
+ <p id="sub">潮が引くと、川底に線路が現れる。<br>舟から列車へ。夕凪の先で、十七人が待つ。</p>
+ <div id="manifest" hidden></div>
+ <div id="routeRibbon" aria-label="小浦水路から余潮まで"><span>小浦水路</span><i></i><span>黒鉄の瀬</span><i></i><span>落日特急</span><i></i><span>余潮</span></div>
+ <section id="scoreSlip" hidden aria-label="今回のランキング">
+   <div class="slipLine"><span id="autoState" role="status" aria-live="polite"></span><button type="button" id="entry" hidden>順位を見る</button><button type="button" id="resultPost" aria-haspopup="dialog">Xでシェア</button></div>
+   <form id="finishName" autocomplete="off" hidden>
+     <label for="finishAlias" class="srName">ランキングに表示する名前</label>
+     <div class="slipRow"><input id="finishAlias" aria-describedby="finishHint" type="text" maxlength="24" placeholder="ニックネーム" spellcheck="false" autocapitalize="off" enterkeyhint="done" required><button id="saveName" type="submit">名前を登録</button></div>
+     <small id="finishHint">12文字まで。全コースに反映されます。実名・連絡先は使わないでください。</small>
+   </form>
+   <small id="finishError" role="alert" hidden></small>
+ </section>
+ <div id="passage">
+   <button type="button" id="lesson" class="main" aria-labelledby="go" disabled><span id="go">出航準備中</span><b aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="1.7"/><path d="M12 1v9m0 4v9M1 12h9m4 0h9"/></svg></b></button>
+   <button type="button" class="alt" id="pickTrip" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2.7"/><circle cx="16" cy="12" r="2.7"/><circle cx="8" cy="19" r="2.7"/></svg>コースを選ぶ</button>
+   <button type="button" id="crewOpen" aria-haspopup="dialog" hidden><svg viewBox="0 0 26 22" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 20v-2a7 6 0 0 1 14 0v2M16 3a4 4 0 0 1 0 8m2 2a6 6 0 0 1 6 6v1"/></svg>ふたりで遊ぶ</button>
+   <button type="button" id="launch" class="alt" disabled title="練習なしで通常の航路へ">通常</button>
+   <button type="button" id="storm" class="alt" disabled title="H　装甲を持つ灯蛉が増える上級航路。修理して再開は不可">荒潮</button>
+   <button type="button" id="night" class="alt" disabled title="夜行　電気クラゲを迎撃し、赤信号を4基とも撃って最終列車を通す。再開1回"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.7 14.4A9.8 9.8 0 0 1 9.6 3.3a9.2 9.2 0 1 0 11.1 11.1Z"/></svg>夜行</button>
+   <button type="button" id="fang" class="alt" disabled title="巨鰐の瀬　巨鰐・黒鉄と水上で決戦。応急修理1回"><svg aria-hidden="true" viewBox="0 0 38 22" fill="currentColor"><path d="M1 8l6-5 4 2 4-3 4 4 14-2 4 3-3 2-2 4-2-4-4 .5-1 3-2-3-4 .5-1 3-2-3-7 1 8 4h15l-3 3H11z"/><circle cx="15" cy="5.6" r="1.2" fill="#351a0e"/></svg>巨鰐</button>
+   <button type="button" id="rail" class="alt" disabled title="落日特急　最後尾から迫る大蛾を撃退。応急修理1回"><svg aria-hidden="true" viewBox="0 0 28 22" fill="currentColor"><path d="M5 2h8v9h3V7h4V4h-1V2h6v2h-1v3l2 2v7H1v-3h4zm2 2v5h4V4z" fill-rule="evenodd"/><circle cx="8" cy="18" r="2.3"/><circle cx="15" cy="18" r="2.3"/><circle cx="22" cy="18" r="2.3"/></svg><span id="railTitle">特急</span></button>
+   <button type="button" id="home" class="alt" hidden>タイトルに戻る</button>
+ </div>
+  <a id="loadChoice" hidden></a>
+  <div id="checkIn"><span id="scoreNotice">スコアを「名無し」で自動公開</span><a id="guestLink" href="?guest=1">ゲストで遊ぶ</a></div>
+ <div id="control"><span class="pcHow"><b>マウスで狙って左ボタン長押し</b>　／　<b>A・D</b> か <b>←・→</b> で回避<br>赤い口を狙え。汽笛がたまったら <b>Q</b> でスロー</span><span class="touchHow"><b>敵を指でなぞって連射</b>　／　左右のボタンで回避<br>赤い口を狙え。汽笛がたまったら右下をタップ</span></div>
+ <nav id="extras" aria-label="出航メニュー">
+  <button type="button" id="guide" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1ZM12 5v15"/></svg>遊び方・設定</button>
+  <button type="button" disabled id="standings"><svg viewBox="0 0 24 24"><path d="M6 4h12v4c0 5-3 7-6 7s-6-2-6-7zM6 6H2q0 7 6 7m10-7h4q0 7-6 7m-4 2v5m-4 0h8"/></svg>ランキング</button>
+  <button type="button" disabled id="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></svg>記念切符</button>
+  <button type="button" id="teaser" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>紹介映像</button>
+ </nav>
+ <div id="attribution">SENARI　／　No. 17　　TRAILER AUDIO　/　elevenlabs.io</div>
+ </div></div>
+ <p id="musicOff" role="status" hidden>音声を読み込めなかったため、無線を字幕でお伝えします。</p>
+ <div id="motorTip" role="status" hidden>振動対応のパッドを接続し、ボタンを押してください。</div>
+ <div id="toolbar" hidden>
+ <button id="quality" aria-label="画質を切り替え">画質　自動</button>
+ <button id="proLink" aria-haspopup="dialog">Bluetooth接続</button>
+ <button id="motor" aria-pressed="false" aria-label="振動">振動　切</button>
+ <button type="button" id="wide" hidden title="F　全画面に切り替える">全画面</button>
+ <button type="button" id="pause" hidden title="P または Esc" aria-label="一時停止">Ⅱ</button>
+ </div>

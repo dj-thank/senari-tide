@@ -1,0 +1,135 @@
+/* One public chart room, with each game's controls kept in place. */
+#register{width:min(95vw,752px)}
+#register .wood{padding:clamp(15px,2.4vw,30px)}
+#register .logHead{margin-bottom:1em}
+#register .logHead #rankPost{margin-left:auto;font-size:14px}
+#register .logHead #rankPost[hidden]{display:none}
+#register .logHead .close{flex:none}
+#register :is(button,select,input):focus-visible{outline:2px solid #ffdf99;outline-offset:-2px}
+#register #leagueTabs{display:flex;align-items:center;gap:6px 12px;border:0}
+#register #leagueTabs [hidden],#register #leagueTabs[hidden],#register #myRank[hidden]{display:none!important}
+#boardKinds{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #b9ddcb40;width:100%;margin-bottom:7px}
+#register #boardKinds button{min-height:44px;font-size:clamp(14px,1.25vw,18px);font-weight:750;color:#c2d8cf;letter-spacing:.08em;border-bottom:3px solid transparent}
+#register #boardKinds button[aria-pressed=true]{color:#ffd385;border-color:#ffc675;background:linear-gradient(0deg,#d3d1a610,transparent)}
+#boardWorks{display:flex;gap:4px}
+#register #boardWorks button{min-height:36px;border:1px solid #bce3cd47;color:#bdd6cd;font-weight:700;padding:5px 15px}
+#register #boardWorks button[aria-pressed=true]{color:#fff3d8;background:#225348;border-color:#82b5a1}
+#boardRange{font-size:14px;letter-spacing:.04em;color:#ffda91}
+#leagueTabs .spans{margin-left:auto}
+#leagueTabs .spans button{font-size:14px;min-height:32px}
+#leagueTabs .routes,#rescueBoards{order:3;flex:0 0 100%;display:flex;gap:2px;border-bottom:1px solid #b9ddcb40}
+#register #firstBoards button{height:38px;flex:1;min-width:0;padding:0 5px;font-size:14px;letter-spacing:.02em}
+#rescueBoards{padding:3px 0 9px;gap:8px}
+#rescueBoards select{min-height:39px;min-width:0;box-sizing:border-box;padding:4px 9px;appearance:none;background:#10372f url("data:image/svg+xml,%3Csvg width='14' height='9' viewBox='0 0 14 9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23ffcc88' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid #ccf6e151;border-radius:2px;color:#fff4d8;padding-right:34px;font:600 14px/1.45 inherit;font-family:inherit;font-size:14px;flex:1;touch-action:manipulation}
+#rescueBoards #boardLine{flex:1.6}
+#register #myRank{margin:3px 0 12px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(95deg,#26584eab,#143b34ce);color:#a3efdc;border-left:3px solid #89e8ca;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+#myRank strong{font-size:clamp(16px,1.6vw,23px);color:#fff2cf}
+#register #scroller{max-height:36vh;max-height:36dvh}
+#register #policy{font-size:13px;line-height:1.6}
+#register .logFoot{flex-wrap:wrap;gap:5px 16px;justify-content:flex-start}
+#register .logFoot #remove{margin-left:auto}
+#register .boardInfo{font-size:13px}
+#register:not([data-group=work]) #entries :is(th,td):nth-child(2){width:29%}
+#register:not([data-group=work]) #entries :is(th,td):nth-child(3){width:20%}
+#register:not([data-group=work]) #entries :is(th,td):nth-child(n+4){width:18%}
+#register #entries td{font-variant-numeric:tabular-nums;font-family:Arial,Meiryo,sans-serif}
+#register #entries td:nth-child(2){font-family:"Yu Gothic",Meiryo,sans-serif}
+#register #entries :is(td,th){box-sizing:border-box}
+#register #entries :is(td,th):last-child{padding-right:.3em}
+#waSheet button.waInline{font-size:14px;padding:6px 10px;border-color:#86bfad;color:#b2f4df;min-height:36px}
+#waSheet .waSaved{font-size:14px;color:#b0e8d7;margin:12px 0 0;line-height:1.65}
+#waSheet button.waInline{margin-left:10px}
+#waSheet .waComplete{color:#ffdf99;font-weight:700;margin-top:5px}
+@media(max-width:600px){
+ #register #firstBoards{display:grid;grid-template-columns:repeat(4,1fr)}
+ #register .logHead{margin-bottom:.5em}
+ #register #myRank{font-size:12px;padding:8px}
+ #register .logHead #rankPost{font-size:13px;padding:6px 9px;min-height:38px}
+ #register #leagueTabs .spans button{min-height:36px;padding:5px 9px}
+ #register .boardInfo{gap:4px}
+ #register .boardInfo #refresh{flex:none}
+ #register #season{font-variant-numeric:tabular-nums}
+ #register #boardKinds button{letter-spacing:.025em;min-height:40px}
+ #register #boardWorks button{padding-inline:12px}
+ #register #entries :is(td,th){padding-inline:2px;font-size:clamp(11px,3.2vw,14px)}
+ #register #entries :is(td,th):nth-child(2){width:30%}
+ #register #entries :is(td,th):nth-child(3){width:28%}
+ #register #entries small,#register #entries em{display:block;margin:2px 0 0}
+ #register .logFoot{gap:3px 11px}
+ #register .boardInfo,#register #policy{font-size:12px}
+ #rescueBoards select{padding-left:6px;padding-right:25px;background-position:right 6px center;font-size:13px}
+}
+@media(max-width:374px){
+ #register .wood{padding:12px}
+ #register .logHead{gap:4px}
+ #register .logHead .logMark{display:none}
+ #register .logHead #logTitle{font-size:19px;letter-spacing:.025em}
+ #register .logHead #rankPost{font-size:12px;padding-inline:6px}
+ #register #boardRange{font-size:12px}
+ #register #entries :is(td,th){font-size:11px}
+ #register #boardWorks button{min-height:33px}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ #register #scroller{max-height:56dvh}
+ #register .logMark{display:none}
+}
+/* The four legs use one station map on the normal title screen. */
+#routeRibbon span{white-space:nowrap}
+#routeRibbon span:last-child{color:#abeed7}
+#routeRibbon i:last-of-type{color:#abeed7}
+#manual .wood:has(#itinerary:not([hidden])){padding-bottom:18px}
+#manual #chartStops{margin-top:2px}
+#manual #chartStops [hidden],#chartStops[hidden]{display:none!important}
+#manual #chartStops button{box-sizing:border-box;border-radius:2px;touch-action:manipulation}
+#manual #chartStops>.lineMain,#manual #chartStops :is(#waJoin,#waResume){background:#ffc763;color:#102822;padding:10px 34px 10px 16px;border:1px solid #ffd795;min-height:56px;grid-template-columns:7em 1fr;line-height:1.5;letter-spacing:.03em}
+#chartStops>.lineMain :is(b,span){color:inherit;font-weight:700}
+#manual #chartStops>.lineMain:after{border-color:#122c29;right:17px}
+#manual #chartStops>.lineMain:hover{background:#ffdc95}
+#manual #chartStops :is(#waJoin,#waResume){margin-top:6px;background:#174b41;border-color:#a3eed6;color:#a3eed6}
+#chartStops :is(#waJoin,#waResume) b{color:#9bf3d3}
+#chartStops h3{display:flex;align-items:center;gap:1em;font-size:16px;letter-spacing:.095em;margin:20px 0 10px;color:#fff5d7}
+#chartStops h3 span{font-size:13px;color:#a2bdb5;font-weight:500;letter-spacing:.035em}
+#chartStops :is(.railStops,.railExtras){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#manual #chartStops :is(.railStops,.railExtras) button{position:relative;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;gap:2px;min-height:62px;border:1px solid #bde9d443;padding:9px 24px 9px 13px;background:#10332dc7;letter-spacing:.03em}
+#manual #chartStops .railStops button{padding-left:53px;min-height:73px}
+#chartStops .railStops i{position:absolute;top:13px;left:12px;display:grid;place-content:center;width:29px;height:29px;border-radius:50%;color:#ffdea1;border:1px solid #ffd4879c;font:700 14px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#manual #chartStops .railStops b{color:#ffdfa3;font-size:17px}
+#manual #chartStops #waStart{background:#133b36;border-color:#81baa48f}
+#manual #chartStops #waStart :is(i,b){color:#a7eedb;border-color:#9bf5d3ab}
+#manual #chartStops :is(.railStops,.railExtras) button:is(:hover,:focus-visible,[aria-current=step]){border-color:#ffd184;background:#1a4b40}
+#manual #chartStops :is(.railStops,.railExtras) span{font-size:13px;line-height:1.47;letter-spacing:0;color:#bdd7cb}
+#manual #chartStops .railExtras b{color:#f7eacc}
+#manual #chartStops .railTools{display:flex;flex-wrap:wrap;gap:0 18px;padding:5px 2px 0}
+#manual #chartStops .railTools button{display:inline-flex;justify-content:flex-start;font-size:14px;font-weight:700;color:#b4e8da;line-height:1.4;min-height:42px;width:auto;border:0;border-bottom:1px solid #9dd1c16e;padding:7px 0}
+#manual #chartStops .railTools button:after{display:none}
+#manual #chartStops .railTools #waLevel{color:#ffda94;gap:8px}
+#manual #chartStops .railTools #waLevel:after{display:inline-block;position:static;content:'↻';font:18px/1 sans-serif;width:16px;height:18px;border:none;transform:none}
+#manual #chartStops button:focus-visible{outline:2px solid #b1feed;outline-offset:1px}
+#manual #chartStops .lineMain:focus-visible{outline-color:#fff4dc}
+#waTip{margin:12px 0 0}
+#manual #chartStops .railTools #waLevel[data-level=aid]{color:#a8f7dc}
+#manual #chartStops .railTools #waLevel[data-level=surge]{color:#ffae87}
+body.sheetOpen #waSheet{z-index:8}
+body.sheetOpen:not(.follow) #toolbar{visibility:hidden}
+@media(max-width:700px){
+ #cover #routeRibbon{font-size:clamp(11px,3.23vw,16px);gap:1.55vw;letter-spacing:.02em}
+ #cover #routeRibbon i{width:4.6vw;flex-shrink:1}
+ #manual #chartStops>.lineMain,#manual #chartStops :is(#waJoin,#waResume){grid-template-columns:auto minmax(0,1fr);gap:13px;padding:10px 24px 10px 12px}
+ #manual #chartStops>.lineMain:after{right:11px}
+ #manual #chartStops>.lineMain span,#manual #chartStops :is(#waJoin,#waResume) span{font-size:12px}
+ #manual #chartStops :is(.railStops,.railExtras) button{min-height:64px;padding:9px 7px;justify-content:start}
+ #manual #chartStops :is(.railStops,.railExtras) button:after{display:none}
+ #manual #chartStops .railStops button{grid-template-columns:27px minmax(0,1fr);gap:5px 3px}
+ #manual #chartStops .railStops b{font-size:15px;letter-spacing:.04em}
+ #manual #chartStops .railStops i{width:22px;height:22px;position:static;font-size:11px}
+ #manual #chartStops :is(.railStops,.railExtras) span{grid-column:1/-1;font-size:12px}
+ #manual #chartStops .railTools{gap:0 10px;justify-content:space-between}
+ #manual #chartStops .railTools button,#manual #chartStops .railTools #waLevel{font-size:12px;gap:3px;letter-spacing:0}
+ #manual #chartStops h3{margin-top:15px;font-size:15px}
+ #manual #chartStops h3 span{font-size:12px}
+}
+@media(max-width:390px){
+ #manual #chartStops .railTools{gap:0 5px}
+ #manual #chartStops .railTools #waLevel:after{display:none}
+ #manual #chartStops .railTools button{font-size:11px}
+}

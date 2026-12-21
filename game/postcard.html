@@ -1,0 +1,21 @@
+<dialog id="postcard" aria-labelledby="pcHeading">
+ <header><h2 id="pcHeading">シェアする</h2><button id="pcClose" type="button" aria-label="シェアを閉じる" autofocus>×</button></header>
+ <nav id="pcTabs" aria-label="シェアする内容"></nav>
+ <div class="pcLayout">
+  <div class="pcPicture">
+   <canvas id="pcImage" role="img" width="1" height="1" aria-label="シェア用の記念画像"></canvas>
+   <button id="pcSave" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>画像を保存</button>
+  </div>
+  <div class="pcBody">
+   <div class="pcSub"><label for="pcDraft">投稿プレビュー</label><label id="pcOpt" hidden><input type="checkbox" id="pcNamed">名前を載せる</label></div>
+   <textarea id="pcDraft" aria-label="投稿文とリンク" readonly spellcheck="false" rows="4" wrap="soft"></textarea>
+   <div class="pcActions">
+    <a id="pcX" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="X（Twitter）の投稿画面を開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.9L21 21h-5L4 3zM20 3l-6.5 7.6M3.6 21l6.9-8.1"/></svg>の投稿画面へ</a>
+    <button id="pcCopy" type="button">文をコピー</button>
+    <button id="pcMore" type="button" hidden>ほかのアプリ</button>
+   </div>
+   <p id="pcHint">投稿はXで確定します。画像は保存してからXで添付できます。</p>
+   <p id="pcStatus" role="status" aria-live="polite"></p>
+  </div>
+ </div>
+</dialog>

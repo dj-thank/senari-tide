@@ -1,0 +1,149 @@
+/* Line 17. The ticket desk and transfers share the railway's enamel and brass. */
+#cover:not(.results):not([data-primary]) #passage :is(#launch,#rail,#night,#fang,#storm),
+#cover.results :is(#checkIn,#routeRibbon,#pickTrip),#cover[data-primary] #routeRibbon{display:none}
+#cover:not(.results) #type #passage{
+ display:flex;flex-wrap:wrap;align-items:stretch;justify-content:flex-start;
+ margin-top:clamp(14px,2.6dvh,32px);gap:clamp(8px,.9vw,18px)
+}
+#cover:not(.results) #type #passage :is(#pickTrip,#lesson){grid-column:auto;margin:0}
+#cover:not(.results) #type #passage #pickTrip{
+ display:flex;align-items:center;justify-content:center;gap:.73em;letter-spacing:.035em;min-width:0;
+ font-size:clamp(14px,1.15vw,20px);padding:.7em 1.38em;min-height:48px
+}
+#pickTrip svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;width:1.3em;height:1.3em}
+#pickTrip svg circle{fill:#14261e}
+#routeRibbon,#checkIn{display:flex;align-items:center;gap:.81em;font-weight:650;line-height:1.5;text-shadow:0 1px 4px #02100e}
+#routeRibbon{margin-top:clamp(16px,2.85dvh,37px);font-size:clamp(13px,1.06vw,19px);color:#ffe2a1;letter-spacing:.08em}
+#routeRibbon i,.trackLine i{display:block;position:relative;height:1px;width:clamp(22px,2.86vw,68px);background:currentColor}
+#routeRibbon i:after,#routeRibbon i:before{content:'';position:absolute;border-radius:50%;top:-2px;width:5px;height:5px;background:currentColor}
+#routeRibbon i:before{left:-1px}#routeRibbon i:after{right:-1px}
+#checkIn{margin-top:.38em;color:#e2eadf;font-size:clamp(12px,.98vw,16px);flex-wrap:wrap;gap:0 1.1em}
+#checkIn a{display:inline-flex;align-items:center;color:#ffda93;min-height:42px;text-underline-offset:.26em;font-weight:700}
+#checkIn a:hover{color:#fff5cc}
+#cover:not(.results) #type #control{margin-top:clamp(4px,1.15dvh,20px)}
+#cover.results{padding-block:max(45px,env(safe-area-inset-top)) max(21px,env(safe-area-inset-bottom));align-items:flex-start}
+#cover.results #type{margin-block:auto;min-width:0}
+#cover.wrecked #type :is(#manifest,#sub,#control,#wreck,#extras,#headingLine){text-shadow:0 1px 4px #1b0d06e6,0 2px 14px #2e130a}
+#cover.wrecked #type #wreck span{color:#ffe7c9}
+#cover.results #type #title{font-size:clamp(40px,min(6vw,8dvh),98px);margin-block:.1em .18em}
+#cover.results #type #sub{font-size:clamp(14px,min(1.22vw,2.24dvh),21px);line-height:1.72;letter-spacing:.045em}
+#cover.results #manifest{margin-top:clamp(9px,1.8dvh,22px);margin-bottom:0}
+#cover.results #passage{margin-top:clamp(13px,2dvh,28px)}
+#cover.results #type #control{margin-top:clamp(11px,1.9dvh,26px)}
+#cover.results #extras{margin-top:clamp(6px,1.1dvh,17px)}
+#cover.results #attribution{margin-top:7px}
+#scoreSlip{
+ width:min(100%,35em);max-width:87vw;font-size:clamp(14px,1.07vw,19px);text-align:left;
+ margin-top:clamp(10px,2dvh,24px);border-block:1px solid #ffd88c65;
+ padding:2px 1em;background:linear-gradient(100deg,#0b2423e8,#09221fd1);color:#fff8da
+}
+#scoreSlip,#scoreSlip :is(form,div,small,span){touch-action:pan-y pinch-zoom}
+.slipLine,.slipRow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.slipLine{min-height:46px;line-height:1.53}
+#autoState{color:#ffdc91;font-weight:700;overflow-wrap:anywhere}
+#scoreSlip button,#routeRecord button,#transferScene button{
+ min-height:44px;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.035em;white-space:nowrap;
+ touch-action:manipulation;line-height:1.35
+}
+#entry,#routeRecord button{background:none;color:#fff9dc;flex:none;padding:0 .2em;text-decoration:underline;text-underline-offset:.32em}
+#entry:hover,#routeRecord button:hover{color:#ffd076}
+#finishName{padding-bottom:.75em}
+#finishAlias{display:block;min-width:0;width:100%;height:46px;flex:1;padding:0 .86em;color:#fffdf0;background:#061816de;border:1px solid #98ac97;
+ border-radius:2px;user-select:text;-webkit-user-select:text;touch-action:manipulation;font-weight:600;font-family:inherit;font-size:max(16px,1em)}
+#finishAlias::placeholder{color:#adbfad}
+#saveName,#boardNow{background:#ffc154;color:#15241d;padding:.74em 1.32em}
+#saveName:hover,#boardNow:hover{background:#ffe1a4}
+#saveName:disabled{opacity:.62}
+#finishHint,#finishError{display:block;font-size:clamp(11.5px,.85em,16px);line-height:1.6;margin-top:6px;color:#c9d8c9}
+#finishError{color:#ffc5a7;margin:0 0 .55em}
+.srName{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#transferScene :focus-visible,#scoreSlip :focus-visible,#checkIn :focus-visible,#routeRecord :focus-visible{outline:3px solid #99f7dd;outline-offset:3px}
+#register #leagueTabs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px 9px}
+#register #leagueTabs .routes{display:grid;flex:1 1 440px;width:auto;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.65fr) repeat(5,minmax(0,1fr))}
+#register #leagueTabs .routes button{min-width:0;min-height:44px;font-size:clamp(13px,1vw,17px);letter-spacing:0;padding-inline:0}
+#register #leagueTabs .spans{margin-left:auto}
+#routeRecord{display:flex;gap:1em;flex-wrap:wrap;align-items:center;padding:.4em 0;margin:0 0 .64em;color:#f7eed4;font-size:clamp(13px,1.1vw,18px);border-block:1px solid #f5d8944d}
+#routeRecord span{font-weight:700;color:#ffce71}
+#routeRecord strong{font-weight:500}
+#routeRecord button{margin-left:auto}
+#routeRecord.sealed span:before{content:"◉";margin-right:.35em}
+#transferScene{
+ position:fixed;inset:0;z-index:9;padding:clamp(18px,7vw,110px);
+ display:flex;align-items:center;overflow:auto;background:linear-gradient(85deg,#041410f5,#061b18b6 42%,#061b1805 111%);
+ color:#fff8e5;touch-action:pan-y pinch-zoom
+}
+body.between :is(#toolbar,#musicOff){display:none}
+#transferScene[data-leg="2"]{background:linear-gradient(82deg,#1a100ef5,#1a1716b8 47%,#14161a15)}
+.stripContent{width:min(100%,670px);margin-block:auto;animation:unfold .46s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.stripContent{animation:none}}
+.gentle .stripContent{animation:none}
+.stripKicker,.trackLine,.stripActions{display:flex;gap:1.3em;align-items:center;flex-wrap:wrap}
+.stripKicker{letter-spacing:.09em;color:#ffd486;font-weight:650;font-size:clamp(13px,1.35vw,22px)}
+.stripKicker b{letter-spacing:.02em}
+.trackLine{flex-wrap:nowrap;margin:clamp(25px,5dvh,64px) 0 1em;font-size:clamp(13px,1.26vw,22px);gap:.8em;color:#d6dcd0}
+.trackLine i{width:clamp(22px,4.3vw,85px);opacity:.62;flex-shrink:1}
+.trackLine b{display:flex;align-items:center;gap:.54em;white-space:nowrap}
+.trackLine b:before{content:"";display:block;border:.12em solid currentColor;border-radius:100%;width:.55em;height:.55em}
+.trackLine b.passed:before,.trackLine b.here:before{background:currentColor}
+.trackLine b.passed{color:#9bc3b2}.trackLine b.here{color:#ffca69}
+.trackLine b.here:before{outline:.1em solid currentColor;outline-offset:.17em}
+#nextStop{font:700 clamp(34px,4.4vw,81px)/1.4 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:-.045em;margin:.35em 0 .26em;text-wrap:balance}
+#journeyHint{max-width:30em;line-height:1.9;font-size:clamp(15px,1.46vw,22px);font-weight:550;letter-spacing:.04em;margin:0 0 1.95em}
+.stripActions{gap:.85em;font-size:clamp(15px,1.38vw,23px)}
+#transferScene button{min-height:52px;padding:.88em 1.5em}
+#boardNow{min-width:10.7em}
+#waitHere{box-shadow:inset 0 0 0 1px #f9da93b8;background:#10231fad;color:#ffdb94}
+#waitHere:hover{background:#44311ecc}
+@media(max-width:710px){
+ #register #leagueTabs .routes{flex-basis:100%;grid-template-columns:repeat(4,1fr)}
+ #register #leagueTabs .routes button[aria-pressed=true]{background:#f7c16e17}
+ #register #leagueTabs .routes button{font-size:clamp(12px,3.24vw,15px)}
+ #routeRecord{display:grid;grid-template-columns:1fr auto;gap:0 .65em}
+ #routeRecord button{grid-column:2;grid-row:1/3}
+ #routeRecord strong{font-size:12px;grid-column:1}
+ #transferScene{padding:5vw;background-color:#05171580}
+ #nextStop{font-size:7.68vw}
+ .stripKicker{gap:.4em 1.1em}
+ .trackLine{font-size:3.4vw;gap:.59em}
+ #transferScene button{padding-inline:.86em;min-width:0;font-size:clamp(13px,3.65vw,18px)}
+}
+@media(max-aspect-ratio:3/4),(max-width:710px) {
+ #cover:not(.results) #type #passage{display:grid;grid-template-columns:1.17fr 1fr;gap:8px;width:100%}
+ #cover:not(.results) #type #passage :is(#lesson,#pickTrip){min-height:51px;padding:.8em .5em;gap:.48em;justify-content:center;font-size:clamp(13px,3.65vw,17px);letter-spacing:.01em}
+ #cover:not(.results) #type #passage #pickTrip{padding-inline:.5em;gap:.4em;font-size:clamp(13px,3.55vw,16px)}
+ #cover[data-primary]:not(.results) #type #passage button:first-child{grid-column:1/-1}
+ #routeRibbon{font-size:clamp(12px,3.31vw,16px);gap:.77em;margin-top:1em}
+ #routeRibbon i{width:6vw}
+ #checkIn{font-size:clamp(11px,3.02vw,15px);line-height:1.3;margin-top:.3em;gap:0 .85em}
+ #checkIn a{min-height:44px}
+ #cover.wrecked{background:linear-gradient(86deg,#180e09e6,#1a0e0a84),linear-gradient(0deg,#240d07bc,transparent)}
+ #cover.results #type #title{font-size:clamp(36px,11.8vw,66px)}
+ #cover.results #type #sub{font-size:clamp(13px,3.65vw,16px);letter-spacing:0}
+ #scoreSlip{width:100%;max-width:100%;padding-inline:.69em;font-size:clamp(13px,3.55vw,16px)}
+ .slipLine,.slipRow{gap:8px}
+ #saveName{padding-inline:.76em}
+ #finishHint,#finishError{font-size:11.5px}
+ #cover.results #type #passage{display:flex;gap:6px;justify-content:stretch;width:100%;max-width:100%}
+ #cover.results #type #passage button{flex:1 1 auto;min-width:0;padding-inline:.56em;font-size:clamp(12px,3.44vw,16px)}
+ #cover.results #type #passage #lesson{gap:.43em}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #cover:not(.results) #type #passage{margin-top:8px}
+ #cover:not(.results) #type #passage #pickTrip{font-size:13px;padding:.62em 1.2em;min-height:42px}
+ #cover:not(.results) #type #passage #lesson{min-height:42px}
+ #routeRibbon{font-size:12px;margin-top:6px}
+ #checkIn{font-size:11.5px;margin-top:0}
+ #checkIn a{min-height:36px}
+ #cover:not(.results) #type #control{margin-top:0}
+ #cover.results{padding-block:15px}
+ #cover.results #type #title{font-size:clamp(32px,10dvh,52px)}
+ #cover.results #type #sub{font-size:13px}
+ #cover.results #manifest,#cover.results #scoreSlip,#cover.results #passage{margin-top:8px}
+ #transferScene{padding:5dvh 6vw}
+ .trackLine{margin:15px 0 0}
+ #nextStop{margin:.25em 0;font-size:clamp(28px,5vw,53px)}
+ #journeyHint{margin:0 0 .78em}
+ #transferScene button{min-height:44px;padding-block:.58em}
+}
+@media(max-width:359px){#cover:not(.results) #type #passage #pickTrip svg,#cover.results #type #passage #lesson b{display:none}}

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797651215019,
+      "tag": "0000_needy_whiplash",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797781084249,
+      "tag": "0001_abandoned_marauders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797830184710,
+      "tag": "0002_senari_crossings",
+      "breakpoints": true
+    }
+  ]
+}

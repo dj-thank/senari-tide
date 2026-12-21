@@ -1,0 +1,32 @@
+<dialog id="crewRoom" class="cabin portRoom" aria-labelledby="crewHeading">
+ <div class="wood">
+  <header class="logHead"><div><div class="logMark"><i></i>SENARI　 /　 02　　相乗り便</div><h2 id="crewHeading">ふたりで遊ぶ</h2></div><button id="crewClose" class="close" aria-label="閉じる">×</button></header>
+  <section id="crewDesk">
+   <p>舟はひとつ、照準はふたつ。水路から巨鰐の瀬を抜け、最後の特急へ。約70秒の協力戦です。</p>
+   <label class="duName">乗船名<input id="duName" maxlength="12" placeholder="名前（12文字まで）" autocomplete="off"></label>
+   <label id="duOpt"><input type="checkbox" id="duShare"> ふたりの名前と合計点をランキングに載せる</label>
+   <p class="duNote" id="duPrivacy">友だちと合流、ロビーで相手を探す、またはAIと出発できます。ペアの得点は両者が希望したときだけ公開します。</p>
+   <button id="duHost" class="gold">部屋を作ってコードを発行</button>
+   <form class="duRow" id="duForm"><input id="duCode" aria-label="部屋コード" inputmode="numeric" maxlength="12" placeholder="6桁の部屋コード" autocomplete="off"><button class="duJoin">コードで合流</button></form>
+   <div class="duRow"><button id="duQuick">ロビーで探す</button><button id="duBot">AI と出発</button></div><button data-du-board>ペア順位</button>
+  </section>
+  <section id="duWait" hidden>
+   <div id="duInvite"><div><small>部屋コード</small><strong id="duNumber"></strong><button id="duPass">コードをコピー</button><button id="duCopy">リンクをコピー</button></div><div id="duQR"></div></div>
+   <p id="duSeats"></p><p id="duTime" class="duNote"></p>
+   <p>左と右を分担。相棒が片方の翅を撃ったら、もう片方の◇を狙おう。矢印側に回避して、巨鰐の口へ反撃！　汽笛でふたりともスローに。</p>
+   <div class="duRow"><button class="gold" id="duReady">準備完了</button><button id="duFill">AI と出発</button><button id="duLeave">退出</button></div>
+  </section>
+  <section id="duEnd" hidden>
+   <p id="duPartners"></p><b id="duSum"></b><div id="duLines"></div>
+   <p id="duSaved" class="duNote"></p>
+   <div class="duRow"><button class="gold" id="duAgain">もう一度</button><button id="duTicket">記念切符を保存</button></div>
+   <div class="duRow"><button data-du-board>ペア順位</button><button id="duHome">タイトルへ</button></div>
+   <button id="duPost" type="button" class="duPost" aria-haspopup="dialog">Xでシェア</button>
+  </section>
+  <section id="duBoard" hidden><div class="duRow"><button id="duHumans">人間ペア</button><button id="duRobots">AI 同乗</button></div><ol id="duRows"></ol><div class="duRow"><button id="duBack">戻る</button><button type="button" class="duPost" aria-haspopup="dialog" id="duRankPost" hidden>Xでシェア</button></div></section>
+  <section id="duRest" hidden><p>ふたり乗りの時間は進みます。離れている間は AI が代わります。</p><div class="duRow"><button id="duResume" class="gold">戦線に戻る</button><button id="duQuit">退出</button></div></section>
+  <p id="duStatus" role="status"></p>
+ </div>
+</dialog>
+<div id="duHands" hidden><button id="duLeft">◀ 左</button><button id="duRight">右 ▶</button><button id="duSlow">汽笛</button></div>
+<div id="duCalls" hidden><button data-ping="1">左！</button><button data-ping="2">右！</button><button data-ping="3">ありがとう</button></div>

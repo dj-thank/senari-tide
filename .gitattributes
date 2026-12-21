@@ -1,0 +1,7 @@
+# Preserve the precise byte sequences already served to legacy browsers.
+public/voyage.js -text whitespace=cr-at-eol
+public/port.js -text whitespace=cr-at-eol
+public/logbook.js -text whitespace=cr-at-eol
+public/sail/v23/** -text -diff
+public/sail/v24/** -text -diff
+public/sail/v25/** -text -diff

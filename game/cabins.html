@@ -1,0 +1,210 @@
+<dialog id="register" class="cabin" aria-labelledby="logTitle">
+ <div class="wood">
+  <header class="logHead">
+    <div><div class="logMark"><i></i>SENARI　 /　17</div>
+      <h2 id="logTitle">ランキング</h2>
+    </div>
+    <button type="button" id="rankPost" aria-haspopup="dialog" hidden>Xでシェア</button>
+    <button type="button" class="close" aria-label="ランキングを閉じる" autofocus>×</button>
+  </header>
+  <div id="logForm" hidden>
+    <form id="addSailor" autocomplete="off">
+      <label for="alias" id="nameCaption">公開する名前</label>
+      <div class="inputRow"><input id="alias" aria-describedby="privacy" autocapitalize="off" enterkeyhint="done" name="nickname" type="text" maxlength="24" placeholder="ニックネーム" spellcheck="false" required>
+        <button type="submit" id="post" class="gold">名前を登録</button></div>
+      <p id="privacy">12文字まで。実名や連絡先は入力しないでください。名前と成績が公開されます。このブラウザから変更・削除できます。</p>
+    </form>
+  </div>
+  <div id="leagueTabs" class="selector">
+    <div id="boardKinds" role="group" aria-label="ランキングの種類">
+      <button type="button" data-table="work">作品別</button>
+      <button type="button" data-table="series">シリーズ</button>
+      <button type="button" data-table="cross">完全踏破</button>
+    </div>
+    <div id="boardWorks" role="group" aria-label="作品">
+      <button type="button" data-work="1">初代</button>
+      <button type="button" data-work="2">余潮</button>
+    </div>
+    <strong id="boardRange" hidden>第1〜2作　初代 ＋ 余潮</strong>
+    <div id="rescueBoards" hidden>
+      <select aria-label="余潮のコース" id="boardLine">
+        <option value="6">水没線の十七人</option><option value="2">霧笛の岬</option><option value="3">零号隧道</option><option value="4">大群ラッシュ</option><option value="5">ボス決戦</option><option value="7">ボス三連戦</option>
+      </select>
+      <select aria-label="余潮の難度" id="boardLevel">
+        <option value="0">激戦</option><option value="1">支援つき</option><option value="2">荒潮</option>
+      </select>
+    </div>
+    <div class="routes" id="firstBoards" role="group" aria-label="コース">
+      <button data-course="7">総合</button><button data-course="6">全線</button><button data-course="1">案内つき</button><button data-course="0">通常</button><button data-course="2">荒潮</button><button data-course="3">夜行</button><button data-course="4">巨鰐</button><button data-course="5">特急</button>
+    </div>
+    <div class="spans" role="group" aria-label="集計期間"><button data-span="ever">歴代</button><button data-span="week">今週</button></div>
+  </div>
+  <div class="boardInfo"><span id="season"></span><button id="refresh" type="button" title="ランキングを更新" aria-label="ランキングを更新"><svg viewBox="0 0 24 24"><path d="M20 10A8 8 0 1 0 20 15M20 4v6h-6"/></svg>更新</button></div>
+  <div id="logNote" aria-live="polite" role="status" hidden></div>
+  <div id="rankTools">
+   <form id="rankSearch" role="search"><input type="search" maxlength="24" id="rankQuery" placeholder="名前で探す" aria-label="ランキングの名前検索" autocomplete="off"><button>検索</button></form>
+   <div id="rankPages" hidden><button id="rankPrev" type="button">前へ</button><span id="rankPage"></span><button id="rankNext" type="button">次へ</button></div>
+  </div>
+  <div id="myRank" hidden><span id="myPosition"></span><strong id="myPoints"></strong></div>
+  <div id="scroller" tabindex="0">
+   <table id="entries"><thead><tr><th scope="col">順位</th><th scope="col">名前</th><th scope="col">スコア</th><th scope="col">撃退</th><th scope="col">信号</th></tr></thead><tbody id="ranks"></tbody></table>
+   <p id="noEntries">記録を読み込んでいます…</p>
+  </div>
+  <p id="policy">各コースで、このブラウザから登録した最高点を集計。歴代は最初の公開からの集計です。</p>
+  <footer class="logFoot"><button id="share" hidden>成績をコピー</button><button id="rename" hidden>名前を変更</button><button id="remove" hidden>記録を削除</button></footer>
+  <div id="confirmRemove" hidden>
+    <p>このブラウザで登録した初代、余潮、シリーズ、完全踏破のひとり用の公開記録を全期間分削除します。元には戻せません。</p>
+    <button id="cancelRemove">戻る</button><button id="yesRemove">すべて削除する</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="ticketBook" class="cabin" aria-labelledby="ticketTitle">
+ <div class="wood">
+  <header class="logHead">
+   <div><div class="logMark"><i></i>SENARI　 /　17</div><h2 id="ticketTitle">記念切符</h2></div>
+   <div id="punchTotal"></div><button type="button" class="close" aria-label="記念切符を閉じる" autofocus>×</button>
+  </header>
+  <div id="tripOptions" class="routes" role="group" aria-label="切符のコース"><button data-slot="1">案内つき</button><button data-slot="0">通常</button><button data-slot="2">荒潮</button><button data-slot="3">夜行</button><button data-slot="4">巨鰐</button><button data-slot="5">特急</button></div>
+  <div id="voucher">
+    <div class="paperFace">
+     <div class="issued">瀬鳴島軽便鉄道<span id="ticketKind"></span></div>
+     <div class="trip"><strong id="depName">小 浦</strong><i></i><strong id="destName">雨 代</strong></div>
+     <div class="engraving" id="etching" aria-hidden="true"></div>
+    </div>
+    <div class="stub"><small>最高評価</small><strong id="gradeTop"></strong><b id="folio"></b></div>
+  </div>
+  <div id="sealList"></div>
+  <div id="routeRecord"><span>全線踏破</span><strong id="lineBest">まだ記録がありません</strong><button type="button" id="wholeAgain">全線をプレイ</button></div>
+  <div id="through" hidden>
+    <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="26" cy="26" r="24" stroke-width="2"/><circle cx="26" cy="26" r="21"/><path d="M9 32c4-5 6 4 11 0s7 4 12 0 7 4 11 0M12 36c4-4 5 4 10 0s7 4 12 0 5 3 6 1M12 28h9l-5-8 4-1 3 3h16l-4 6H20M25 20v-6h8v6m-7-9h6" stroke-width="2" stroke-linejoin="round"/></svg>
+    <div><b id="transferName">通し切符</b>　<span id="transferBest"></span><small id="transferTip"></small></div>
+    <button id="transferAgain" type="button" hidden></button>
+  </div>
+  <p id="terms">終点までに達成した印を、このブラウザに保存します。1回で4つそろえるとS評価。</p>
+  <footer><button type="button" class="gold" id="travel">この航路で出航</button><span id="nextTrip"></span></footer>
+ </div>
+</dialog>
+<dialog id="proPanel" class="cabin portRoom" aria-labelledby="proTitle">
+ <div class="wood">
+  <header class="logHead">
+   <div><div class="logMark"><i></i>SENARI　 /　17</div><h2 id="proTitle">プロコン接続</h2></div>
+   <button id="proClose" class="close" aria-label="接続画面を閉じる">×</button>
+  </header>
+  <p>初代 Nintendo Switch Proコントローラーを PC の Bluetooth 設定でペアリングし、下のボタンから選んでください。</p>
+  <button id="proConnect" class="gold takeRoute">プロコンを選択</button>
+  <p id="proStatus" role="status">接続したら、補正が終わるまで机に置いてください。</p>
+  <label class="prefRow"><span>ジャイロ照準<small>右スティックも一緒に使えます</small></span><input type="checkbox" id="proGyro" checked></label>
+  <div class="prefRow level"><label for="proGain">感度</label><input type="range" min="25" max="250" step="5" value="100" id="proGain"><output id="proPercent" for="proGain">100%</output></div>
+  <div class="prefRow"><button id="proCal" disabled>静止して再補正</button><span id="proTest" aria-hidden="true"><i id="proDot"></i></span></div>
+  <p class="proKeys">ZR 連射　／　ZL 精密照準　／　Y 中央に戻す<br>左スティック 回避　／　X 汽笛　／　＋ 一時停止<br>A 決定　／　B 戻る</p>
+  <p class="proKeys">ほかの標準パッドは PC に接続し、ゲーム画面でボタンを押して使えます。振動は右上で切り替えます。</p>
+ </div>
+</dialog>
+<dialog id="manual" class="cabin portRoom" aria-labelledby="manualTitle">
+ <div class="wood">
+  <header class="logHead">
+   <div><div class="logMark"><i></i>SENARI　 /　17</div><h2 id="manualTitle">遊び方・設定</h2></div>
+   <button type="button" class="close" aria-label="案内を閉じる">×</button>
+  </header>
+  <div class="folio" role="group" aria-label="案内のページ">
+   <button type="button" aria-pressed="true" aria-controls="brief" data-sheet="brief">遊び方</button>
+   <button type="button" aria-pressed="false" aria-controls="itinerary" data-sheet="itinerary">コース</button>
+   <button type="button" aria-pressed="false" aria-controls="comfort" data-sheet="comfort">設定</button>
+  </div>
+  <section id="brief">
+   <p class="prose">「全線をスタート」で小浦を出発。川、巨鰐戦、特急を越えて夕凪駅に着いたら「救難列車へ」。そのまま汐待まで走ると完全踏破です。</p>
+   <div id="deviceList" class="deviceList" role="group" aria-label="操作する機器">
+    <button type="button" data-input="touch">タッチ</button>
+    <button type="button" data-input="mouse">マウス</button>
+    <button type="button" data-input="keys">キー</button>
+    <button type="button" data-input="pad">パッド</button>
+   </div>
+   <dl class="chart">
+    <div><dt><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="2" fill="currentColor"/><path d="M16 0v9m0 14v9M0 16h9m14 0h9"/></svg>狙う</dt><dd id="aimHelp"></dd></div>
+    <div><dt><svg viewBox="0 0 32 32"><path d="M8 7h17l-3-4m3 4-3 4M7 16h18m-18 9h17m-17 0 3-4m-3 4 3 4"/><circle cx="4" cy="7" r="1"/></svg>連射</dt><dd id="fireHelp"></dd></div>
+    <div><dt><svg viewBox="0 0 32 32"><path d="m9 9-7 7 7 7m14-14 7 7-7 7M2 16h28"/></svg>回避</dt><dd id="turnHelp"></dd></div>
+    <div><dt><svg viewBox="0 0 32 32"><path d="M4 22h10v-6h3V9h4v7h2v-3h3v9H4l-2 4h27M17 6l-3-3m6 2V1m3 6 4-3"/></svg>汽笛</dt><dd id="steamHelp"></dd></div>
+   </dl>
+   <p class="helpNote" id="pauseHelp"></p>
+   <p id="advisory">銃声や閃光、大きな虫の接近があります。音量や画面の揺れは「設定」で調整できます。</p>
+   <button type="button" class="gold takeRoute" id="startPractice" data-sail="lesson">案内つきで練習する</button>
+  </section>
+  <section id="itinerary" hidden>
+   <div id="chartStops">
+    <button type="button" data-sail="whole" class="lineMain"><b>全線を走る</b><span>小浦から汐待まで。練習を飛ばして出発。</span></button>
+    <button type="button" data-service="join" id="waJoin" hidden><b>乗り継ぐ</b><span id="waOrigin"></span></button>
+    <button type="button" data-service="resume" id="waResume" hidden><b>続きから</b><span id="waResumeName"></span></button>
+    <h3>水没線　<span>区間を選んで出発</span></h3>
+    <div class="railStops">
+     <button type="button" data-sail="launch"><i>01</i><b>小浦水路</b><span>昼の水路・通常</span></button>
+     <button type="button" data-sail="fang"><i>02</i><b>黒鉄の瀬</b><span>巨鰐との水上戦</span></button>
+     <button type="button" data-sail="rail"><i>03</i><b>落日特急</b><span>大蛾を振り切って夕凪へ</span></button>
+     <button type="button" data-leg="6" id="waStart"><i>04</i><b>余潮</b><span>夕凪からの救出劇・全四章</span></button>
+    </div>
+    <div class="railTools">
+     <button type="button" id="waLevel" data-service="level">救難列車の難度　激戦</button>
+     <button type="button" id="waLedger" data-service="ledger">乗務記録</button>
+     <button type="button" id="waHelp" data-service="help">救難の手引き</button>
+    </div>
+    <h3>特別運転　<span>練習・別ルート・短期決戦</span></h3>
+    <div class="railExtras">
+     <button type="button" data-sail="lesson"><b>案内つき</b><span>桟橋で練習して出航</span></button>
+     <button type="button" data-sail="storm"><b>荒潮</b><span>装甲虫の群れ・修理なし</span></button>
+     <button type="button" data-sail="night"><b>夜行</b><span>夜の川で電気クラゲを撃つ</span></button>
+     <button type="button" data-leg="2"><b>霧笛の岬</b><span>救難灯をたどって走る</span></button>
+     <button type="button" data-leg="3"><b>零号隧道</b><span>水没トンネルを突破</span></button>
+     <button type="button" data-leg="4"><b>大群ラッシュ</b><span>60秒間、群れを迎え撃つ</span></button>
+     <button type="button" data-leg="5"><b>ボス決戦</b><span>光るハサミを狙い撃ち</span></button>
+     <button type="button" data-leg="7"><b>ボス三連戦</b><span>耐久を引き継いで三体に挑む</span></button>
+    </div>
+    <p id="waTip" class="helpNote"></p>
+   </div>
+   <p class="helpNote" id="recordInfo">通常・夜行・巨鰐・特急の修理は各1回。スコアは自動登録されます。公開しない場合はゲストで遊べます。</p>
+  </section>
+  <section id="comfort" hidden>
+   <div class="prefRow level"><label for="loudness">ゲーム音量</label><input type="range" id="loudness" min="0" max="100" step="5" value="100"><output id="percent" for="loudness">100%</output></div>
+   <label class="prefRow"><span>無線の字幕<small>乗組員の声を文字で表示。音声の読込失敗時は自動で表示</small></span><input type="checkbox" id="subtitles"></label>
+   <label class="prefRow"><span>揺れと光を抑える<small>射撃や被弾時の画面の揺れと閃光を軽減</small></span><input type="checkbox" id="gentler"></label>
+   <label class="prefRow"><span>大きな照準<small>照準の輪郭を太くして、見つけやすくします</small></span><input type="checkbox" id="bigAim"></label>
+   <label class="prefRow"><span>指の少し上を狙う<small>画面を触ったとき、指で敵が隠れにくくなります</small></span><input type="checkbox" id="raiseAim"></label>
+   <label class="prefRow"><span>連射を切り替え式にする<small>一度押すと連射。もう一度押すと停止します</small></span><input type="checkbox" id="lockFire"></label>
+   <div class="endOptions"><button type="button" id="resetComfort">初期設定に戻す</button><span id="prefSave" role="status"></span></div>
+   <section id="assetOptions"><h3>読み込みと通信量</h3><p id="archiveInfo"></p><a id="assetChoice"></a></section>
+   <section id="guestDeck"><h3 id="privacyMode">共用端末で遊ぶとき</h3><p id="guestExplain"></p><a id="swapPlayer"></a></section>
+  </section>
+  <div id="aboutWait" role="status" hidden></div>
+ </div>
+</dialog>
+<dialog id="cinema" class="cabin portRoom" aria-labelledby="filmTitle">
+ <header class="logHead">
+  <div><h2 id="filmTitle">潮の終点 <small>紹介映像</small></h2></div>
+  <button type="button" class="close" aria-label="紹介映像を閉じる">×</button>
+ </header>
+ <div class="projection">
+  <div class="screening">
+   <video id="movie" preload="none" playsinline controls aria-label="潮の終点のゲームプレイ映像">
+    <track kind="captions" label="日本語" srclang="ja" id="movieCC">
+   </video>
+   <button type="button" id="projectFilm" hidden aria-label="紹介映像を再生"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5 27 16 10 27Z"/></svg></span></button>
+   <div id="reelLoading" hidden><span role="status" id="reelPercent"></span><progress id="filmBar" max="100" aria-label="紹介映像の読込状況"></progress></div>
+   <p id="movieFail" hidden>再生できませんでした。<a id="movieTab" target="_blank" rel="noopener">別のタブで開く</a></p>
+  </div>
+  <div class="filmTray">
+    <div class="deviceList" id="filmFormats" role="group" aria-label="映像の向きと長さ">
+     <button type="button" data-film="wide" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/></svg>横 30秒</button>
+     <button type="button" data-film="short" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="1"/></svg>縦 20秒</button>
+    </div>
+    <div class="filmActions">
+     <a id="saveFilm" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>MP4を保存</a>
+     <button id="shareFilm" type="button" hidden>動画を共有</button>
+     <button id="copyFilm" type="button">映像リンクをコピー</button>
+    </div>
+    <button type="button" class="gold" id="playFromMovie">ゲームへ</button>
+  </div>
+ </div>
+ <div id="filmStatus" class="copyStatus" role="status" hidden></div>
+</dialog>
+<dialog id="gpuStatus" class="cabin" aria-labelledby="gpuCaption"><div class="wood">
+ <h2 id="gpuCaption">映像を復旧中</h2><p>描画を一時停止しました。復旧後は軽量画質に切り替わります。</p>
+ <a href="/?quality=light">軽量画質で最初から読み直す</a>
+</div></dialog>

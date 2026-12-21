@@ -1,0 +1,108 @@
+<!doctype html><html lang="ja">
+<meta charset="utf-8"><title>斑月の翅 ｜ 瀬鳴島</title>
+<style>body{color:#fff5da;background:#251815;font-family:sans-serif}a{display:block;color:#ffc764;padding:12px}canvas{width:min(84vw,1024px)}</style>
+<p>下の二枚を public/img に保存。色と輪郭を変えたらページ下の乱数の値を game/brocade.js と合わせてください。</p>
+<script>
+"use strict";
+const TAU=Math.PI*2,{cos,sin}=Math;
+let scaleSeed=884582;
+function canvasMap(w,h,draw){
+  const c=document.createElement("canvas");c.width=w;c.height=h;
+  draw(c.getContext("2d",{willReadFrequently:true}),w,h);return c
+}
+function pattern(upper){
+   return canvasMap(1024,768,(g,w,h)=>{
+     const grad=g.createLinearGradient(0,0,w,h*.86);
+     const palette=upper?['#37221c','#9f4224','#a8512a','#762d1a','#ec8e33','#efd6a1']:['#573321','#bb5620','#c77428','#9a3d17','#4b2c23','#e39240'];
+     palette.forEach((v,j)=>grad.addColorStop(j/5,v));
+     g.fillStyle=grad;g.fillRect(0,0,w,h);
+     function draw(style,width,d,fill=false){
+        const p=new Path2D(d);
+        g.lineWidth=width;g.lineJoin='round';g.strokeStyle=g.fillStyle=style;
+        if(fill)g.fill(p);else g.stroke(p)
+     }
+     function line(d,col,...widths){
+        for(let j=0;j<widths.length;j++)draw(col[j],widths[j],d)
+     }
+     const border=upper?'M807 -10 Q713 135 769 259 Q799 342 707 432 Q600 517 653 610 L595 805':'M828 -10 Q800 268 709 408 Q584 517 669 588 Q732 666 581 806';
+     draw('#9a6133',1,border+' L1050 802 L1050 0Z',true);
+     line(border,['#4f2717','#311d1a','#f4d493','#da923f','#f6d290'],94,74,43,19,9);
+     line('M25 -16 Q110 114 157 223 T281 413 Q324 477 267 580 T342 788',['#623a1c','#431f19','#f8d49c','#db9a6f'],113,56,39,21);
+     line('M0 21 Q413 50 1018 16',['#321a15','#612a20','#e1a05c'],81,39,12);
+     line('M696 726 Q731 676 818 721 T1050 638',['#341918','#f4cc82','#4c2920'],122,85,46);
+     line('M102 -5 Q307 180 408 157 T676 174 L700 211',['#481917','#f1ba75','#592b1f'],39,23,13);
+     // False eye, fine dark margin, scalloped bands and the glass windows.
+     const spot=(x,y,rx,ry,angle,pal)=>{
+        g.save();g.translate(x,y);g.rotate(angle);g.scale(rx,ry);
+        for(let i=0;i<pal.length;i++){
+           let sc=1-i/(pal.length+.08);
+           g.fillStyle=pal[i];g.beginPath();g.ellipse(.018*i,-.023*i,sc,sc,0,0,TAU);g.fill()
+        }
+        g.restore()
+     };
+     spot(894,153,139,111,-.477,['#e17626','#e6ab5a','#2f1514','#f3d7a6','#2b2021','#131010','#87a4a2','#20292a']);
+     spot(906,135,32,18,-.62,['#fdf2d9']);
+     for(let i=0;i<9;i++)spot(936-72*sin(i*.493),267+i*51,58-i*1.74,28+i*.316,-.108-i*.019,['#411b1a','#e1a367','#492a1c','#2a1616']);
+     const opening=upper?'M424 396 Q420 338 467 304 Q512 264 620 236 Q659 219 640 298 L561 484 Q528 535 498 492Z':'M422 215 Q466 146 572 146 Q614 147 588 263 Q530 483 451 450 C389 421 400 277 422 215Z';
+     line(opening,['#d4a45c','#601e16','#2d1617','#efd1ac'],77,63,39,11);
+     draw(upper?'#f2c38c':'#9ca59b',1,opening,true);
+     if(!upper){
+        spot(506,399,132,176,.51,['#522719','#ecc787','#5b331e','#371d1f','#16171e','#486262','#213032','#1d1d21']);
+        spot(557,316,41,23,-.422,['#edd2ad'])
+     }
+     for(let j=0;j<14;j++){
+        const y=29+j*56,tip=1136-j*36;
+        const d='M-16 376 Q'+(216+j*13)+' '+(112+j*35)+' 435 '+(116+j*36)+' Q 731 '+(97+j*47)+' '+tip+' '+y+' L1163 '+(y*1.31);
+        line(d,['#170a096b','#fec98e94','#3f1516c2'],9,5.6,2.9)
+     }
+     // Directional rows of overlapping scales, interrupted near the veins.
+     const image=g.getImageData(0,0,w,h),b=image.data;
+     // Distort pigment boundaries along the veins. The underlying band
+     // never repeats as a perfect curve. Keep the fine fibres correlated
+     // over several scales and leave little chips of the uncoloured field.
+     const pigment=b.slice(),sin0=Math.sin,mul=Math.imul;
+     let rand=scaleSeed;
+     const coast=new Float32Array(w),grain=new Float32Array(w);
+     for(let x=0;x<w;x++){
+        coast[x]=sin0(x*.023)*2.46+sin0(x*.197)*1.22;
+        grain[x]=sin0(x*.063)*.045+sin0(x*.117)*.047
+     }
+     for(let j=0;j<h;j++){
+       const streak=sin0(j*.044)*1.43+j*.003;
+       const vein=13*sin0(.005*j)+sin0(j*1.414);
+       const curl=sin0(j*.046)*4.41+sin0(j*.17)*1.9;
+       const fold=sin0(j*.013)*.993+sin0(j*.098)*.63;
+       let patch=0;
+       for(let k=0;k<w;k++){
+         const off=(j*w+k)*4;
+         rand=mul(rand,1664525)+1013904223|0;
+         const speck=(rand>>>0)/4294967296;
+         rand=mul(rand,1664525)+1013904223|0;
+         const hill=(rand>>>0)/4294967296;
+         rand=mul(rand,1664525)+1013904223|0;
+         const chip=(rand>>>0)/4294967296;
+         if((k&3)===0)patch=(chip-.5)*.213;
+         const u=k+Math.round(curl+coast[k]*fold+5.68*(speck-.5)+2*(chip-.5));
+         const v=j+Math.round(coast[k]+2.55*(hill-.5)+fold);
+         const i=u<0||u>=w||v<0||v>=h?off:(v*w+u)*4;
+         const level=.761+.34*speck+.091*sin0(k*1.19+vein-.217+.484*hill)+
+             .041*sin0((k*.1+streak)*.625)+.26*grain[k]+patch;
+         const bright=chip>.983?43:chip<.028?-22:0;
+         b[off]=pigment[i]*level+bright;b[off+1]=pigment[i+1]*level+bright;
+         b[off+2]=pigment[i+2]*level+bright*.807;
+         b[off+3]=j<1.4+chip*6||j>h-1-chip*12||k>w-(1+chip*9)?0:255
+       }
+     }
+     scaleSeed=rand;
+     g.putImageData(image,0,0)
+   })
+ }
+for(const high of [false,true]){
+  const c=pattern(high),a=document.createElement("a");
+  a.download=high?"hangetsu-upper.webp":"hangetsu-lower.webp";
+  a.textContent=a.download;a.href=c.toDataURL("image/webp",.921);
+  document.body.append(c,a)
+}
+document.body.append("scaleSeed = "+scaleSeed);
+</script>
+</html>

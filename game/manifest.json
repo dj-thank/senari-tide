@@ -1,0 +1,416 @@
+{
+  "order": [
+    "base",
+    "canopy_light",
+    "leaves",
+    "green",
+    "putat",
+    "detail",
+    "stand",
+    "hills",
+    "valleys",
+    "rail",
+    "signal",
+    "launchWake",
+    "water",
+    "hego",
+    "forks",
+    "emergent",
+    "bed",
+    "drain",
+    "causeway",
+    "railwork",
+    "abutment",
+    "trusses",
+    "wireway",
+    "shutters",
+    "platform",
+    "station",
+    "cataract",
+    "scree",
+    "droplets",
+    "seepage",
+    "ledges",
+    "trickle",
+    "spindrift",
+    "watershed",
+    "tide",
+    "camera",
+    "range",
+    "limbs",
+    "wings",
+    "flight",
+    "cutis",
+    "fauna",
+    "shoal",
+    "falling",
+    "shell",
+    "stride",
+    "runoff",
+    "bronze",
+    "lantern",
+    "cordage",
+    "bow",
+    "hull",
+    "deck",
+    "mount",
+    "predator",
+    "scars",
+    "jungle",
+    "hits",
+    "embers",
+    "soundbank",
+    "mix",
+    "report",
+    "audio",
+    "lens",
+    "shutter",
+    "optics",
+    "rudder",
+    "shear",
+    "clearway",
+    "ambush",
+    "tideFight",
+    "sight",
+    "procon",
+    "handset",
+    "pilotage",
+    "journey",
+    "fairway",
+    "scope",
+    "surge",
+    "watch",
+    "drifter",
+    "lastTrain",
+    "tickets",
+    "monsoon",
+    "estuary",
+    "rush",
+    "depots",
+    "harbour",
+    "pace",
+    "cape",
+    "headwall",
+    "highline",
+    "veranda",
+    "brocade",
+    "beacons",
+    "attendant",
+    "endpost",
+    "train",
+    "pursuit",
+    "crewClassic",
+    "crewRules",
+    "crew",
+    "signalBook",
+    "mailRoute",
+    "floodDoor",
+    "cityInTide",
+    "rescueCoast",
+    "seaAnatomy",
+    "seaArmour",
+    "shieldCrab",
+    "glider",
+    "brineKing",
+    "coilEel",
+    "filament",
+    "breakwater",
+    "tideHunt",
+    "dispatch",
+    "squadron",
+    "supply",
+    "exhaust",
+    "starfire",
+    "lastTicket",
+    "aftertide",
+    "play"
+  ],
+  "textures": {
+    "hangetsu_upper": "/img/hangetsu-upper.webp",
+    "hangetsu_lower": "/img/hangetsu-lower.webp",
+    "rock_moss_set_01_diff_1k": "/img/rock_moss_set_01_diff_1k.jpg",
+    "rock_moss_set_01_nor_gl_1k": "/img/rock_moss_set_01_nor_gl_1k.jpg",
+    "mossy_rock_diff": "/img/mossy_rock_diff.jpg",
+    "mossy_rock_nor_gl": "/img/mossy_rock_nor_gl.jpg",
+    "rock_pitted_mossy_diff": "/img/rock_pitted_mossy_diff.jpg",
+    "palm_tree_bark_diff": "/img/palm_tree_bark_diff.jpg",
+    "palm_tree_bark_nor_gl": "/img/palm_tree_bark_nor_gl.jpg",
+    "rusty_metal_04_diff": "/img/rusty_metal_04_diff.jpg",
+    "rusty_metal_04_nor_gl": "/img/rusty_metal_04_nor_gl.jpg",
+    "brown_mud_leaves_01_diff": "/img/brown_mud_leaves_01_diff.jpg",
+    "moss_wood_diff": "/img/moss_wood_diff.jpg",
+    "weathered_planks_diff": "/img/weathered_planks_diff.jpg",
+    "weathered_planks_nor_gl": "/img/weathered_planks_nor_gl.jpg",
+    "weathered_planks_rough": "/img/weathered_planks_rough.jpg",
+    "dirty_concrete_Diffuse": "/img/dirty_concrete_Diffuse.jpg",
+    "fern_02_alpha": "/img/fern_02_alpha.jpg",
+    "fern_02_diff_1k": "/img/fern_02_diff_1k.jpg",
+    "fern_02_nor_gl_1k": "/img/fern_02_nor_gl_1k.jpg",
+    "calathea_orbifolia_01_alpha": "/img/calathea_orbifolia_01_alpha.jpg",
+    "calathea_orbifolia_01_diff_1k": "/img/calathea_orbifolia_01_diff_1k.jpg",
+    "calathea_orbifolia_01_nor_gl_1k": "/img/calathea_orbifolia_01_nor_gl_1k.jpg",
+    "island_tree_01_leaves_diff": "/img/island_tree_01_leaves_diff.jpg",
+    "island_tree_01_leaves_alpha": "/img/island_tree_01_leaves_alpha.jpg",
+    "island_tree_01_leaves_nor_gl": "/img/island_tree_01_leaves_nor_gl.jpg",
+    "island_tree_01_branches_diff": "/img/island_tree_01_branches_diff.jpg",
+    "island_tree_01_branches_nor_gl": "/img/island_tree_01_branches_nor_gl.jpg",
+    "canopy": "/img/canopy.png",
+    "industrial_sunset_puresky_4k": "/img/industrial_sunset_puresky_4k.jpg"
+  },
+  "cuts": [
+    [
+      0,
+      2.793492
+    ],
+    [
+      2.890476,
+      4.63941
+    ],
+    [
+      4.736395,
+      7.241111
+    ],
+    [
+      7.338095,
+      10.776122
+    ],
+    [
+      10.873107,
+      14.095329
+    ],
+    [
+      14.192313,
+      16.491224
+    ],
+    [
+      16.588209,
+      19.693447
+    ],
+    [
+      19.790431,
+      21.534354
+    ],
+    [
+      21.631338,
+      23.306122
+    ]
+  ],
+  "offsets": {
+    "radio": [
+      0,
+      1058444
+    ],
+    "grove": [
+      1058444,
+      220544
+    ],
+    "engine": [
+      1278988,
+      220544
+    ],
+    "hull": [
+      1499532,
+      220544
+    ],
+    "hullB": [
+      1720076,
+      220544
+    ],
+    "waterfall": [
+      1940620,
+      220544
+    ],
+    "wings": [
+      2161164,
+      220544
+    ],
+    "wingsB": [
+      2381708,
+      220544
+    ],
+    "shot": [
+      2602252,
+      68400
+    ],
+    "shotB": [
+      2670652,
+      68400
+    ],
+    "shotC": [
+      2739052,
+      68400
+    ],
+    "snap": [
+      2807452,
+      68400
+    ],
+    "snapB": [
+      2875852,
+      68400
+    ],
+    "slide": [
+      2944252,
+      68400
+    ],
+    "slideB": [
+      3012652,
+      68400
+    ],
+    "splash": [
+      3081052,
+      68400
+    ],
+    "splashB": [
+      3149452,
+      68400
+    ],
+    "splashC": [
+      3217852,
+      68400
+    ],
+    "metal": [
+      3286252,
+      68400
+    ],
+    "metalB": [
+      3354652,
+      68400
+    ],
+    "timber": [
+      3423052,
+      68400
+    ],
+    "rock": [
+      3491452,
+      68400
+    ],
+    "insect": [
+      3559852,
+      68400
+    ],
+    "insectB": [
+      3628252,
+      68400
+    ],
+    "shell": [
+      3696652,
+      68400
+    ],
+    "shellB": [
+      3765052,
+      68400
+    ],
+    "hiss": [
+      3833452,
+      68400
+    ],
+    "pincer": [
+      3901852,
+      68400
+    ],
+    "bell": [
+      3970252,
+      132344
+    ],
+    "ebb": [
+      4102596,
+      132344
+    ],
+    "slam": [
+      4234940,
+      68400
+    ],
+    "squelch": [
+      4303340,
+      68400
+    ],
+    "bridge": [
+      4371740,
+      132344
+    ],
+    "bridgeB": [
+      4504084,
+      132344
+    ],
+    "bird": [
+      4636428,
+      68400
+    ],
+    "birdB": [
+      4704828,
+      68400
+    ],
+    "birdC": [
+      4773228,
+      68400
+    ],
+    "wash": [
+      4841628,
+      132344
+    ],
+    "train": [
+      4973972,
+      220544
+    ],
+    "brass": [
+      5194516,
+      68400
+    ],
+    "brassB": [
+      5262916,
+      68400
+    ],
+    "banktail": [
+      5331316,
+      132344
+    ],
+    "thud": [
+      5463660,
+      68400
+    ],
+    "whip": [
+      5532060,
+      68400
+    ],
+    "feed": [
+      5600460,
+      68400
+    ],
+    "rattle": [
+      5668860,
+      220544
+    ],
+    "tail": [
+      5889404,
+      132344
+    ],
+    "beads": [
+      6021748,
+      220544
+    ],
+    "rope": [
+      6242292,
+      68400
+    ],
+    "stridor": [
+      6310692,
+      68400
+    ],
+    "flicker": [
+      6379092,
+      68400
+    ],
+    "tarsus": [
+      6447492,
+      68400
+    ],
+    "hookClack": [
+      6515892,
+      68400
+    ],
+    "overBank": [
+      6584292,
+      68400
+    ]
+  }
+}
