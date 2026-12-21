@@ -12,6 +12,15 @@ const handset=(()=>{
  }
  function showHelp(){
    if(state!=='intro'&&state!=='paused')return;
+   if(joyLink.ready){
+      if(!joyLink.calibrated){
+         relay('<b>Joy-Con 2 を机の上で 1 秒ほど静止させてください</b><br>ジャイロの補正が終わると操作方法が表示されます。');
+         return
+      }
+      const key=joyLink.name;
+      relay('<b>ジャイロで照準　／　'+key('fire')+' で連射　／　'+key('center')+' で中央</b><br>スティックで回避　／　'+key('horn')+' で汽笛　／　'+key('ok')+' で決定　／　'+key('pause')+' で一時停止');
+      return
+   }
    if(proLink.ready){
       relay('<b>'+(proLink.gyro?'ジャイロ・':'')+'右スティックで照準　／　ZR で連射</b><br>Y で中央　／　X で汽笛　／　A で決定　／　＋ で一時停止');return
    }
@@ -34,7 +43,7 @@ const handset=(()=>{
     // Casting off is continuous. Entering a menu, a disconnect or a pause
     // still requires a fresh press before any more shots are allowed.
     if(!keepTrigger){trigger=false;block=true;aimSpeed=0}
-    kickAt=-1000;proLink.clear();
+    kickAt=-1000;proLink.clear();if(!keepTrigger&&joyLink.ready)joyLink.clear();
     silence()
  }
  function silence(){
@@ -46,11 +55,13 @@ const handset=(()=>{
  }
  function setMotor(){
    const el=$('motor');
-   el.textContent='振動　'+(allowed?'入':'切');
-   el.setAttribute('aria-pressed',String(allowed))
+   const on=joyLink.ready?joyLink.motor:allowed;
+   el.textContent='振動　'+(on?'入':'切');
+   el.setAttribute('aria-pressed',String(on))
  }
  $('motor').onclick=e=>{
    if(state!=='intro')return;
+   if(joyLink.ready){joyLink.setMotor(!joyLink.motor);joyLink.buzz('shot');return}
    allowed=!allowed;setMotor();
    const tip=$('motorTip');
    clearTimeout(tipTimer);if(tip)tip.hidden=true;
@@ -101,6 +112,7 @@ const handset=(()=>{
          [384,0,0],[84,.37,.11],[115,0,0],[71,.2,.06],[495,0,0],[90,.13,.04]]
  };
  function buzz(kind,side=0,weight=1){
+    if(joyLink.ready){joyLink.buzz(kind,weight);return}
     if(!allowed||document.hidden)return;
     const hid=proLink.ready,standard=!hid&&hot&&consented&&active?.vibrationActuator;
     if((hid||standard)&&!document.hasFocus())return;
@@ -167,7 +179,7 @@ const handset=(()=>{
     }
     const was=stick;stick=turn;
     const norm=Math.hypot(rX,rY),push=sat((norm-.153)/.847);
-    if(!consented&&(g.index===-17||heldNow||turn||btn(7)||push>.195)){
+    if(!consented&&(g.index===-17||g.index===-18||heldNow||turn||btn(7)||push>.195)){
        consented=true;
        hot=!!g.vibrationActuator?.playEffect&&(!g.vibrationActuator.effects||Array.from(g.vibrationActuator.effects).includes('dual-rumble'));
        setMotor();showHelp()
@@ -211,6 +223,7 @@ const handset=(()=>{
     if(!btn(7))block=false;
     trigger=!!(btn(7)&&!block);
     if(g.index===-17)proLink.apply();
+    if(g.index===-18)joyLink.apply(g);
     if(!push){aimSpeed=0;return}
     // Fine central travel, fast sweep near the mechanical stop. At the
     // outer detent a full traverse of a widescreen display takes ~620 ms.
@@ -220,6 +233,9 @@ const handset=(()=>{
     aim.y=sat(aim.y+rY*speed)
  }
  function poll(dt){
+    if(joyLink.ready&&!document.hidden&&document.hasFocus()){
+       const g=joyLink.frame();if(g)return consume(g,dt)
+    }
     if(proLink.ready&&!document.hidden&&document.hasFocus()){
        const g=proLink.frame();if(g)return consume(g,dt)
     }
@@ -229,5 +245,5 @@ const handset=(()=>{
     const g=active?list[active.index]:Array.from(list).find(p=>p?.mapping==='standard');
     consume(g,dt)
  }
- return {poll,consume,free,stop,buzz,swell,showHelp,choosing,get aiming(){return consented},get trigger(){return trigger}}
+ return {poll,consume,free,stop,setMotor,buzz,swell,showHelp,choosing,get aiming(){return consented},get trigger(){return trigger}}
 })();

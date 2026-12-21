@@ -164,7 +164,7 @@ function drawScope(a,w,h){
 function drawResponse(w,h){
  if(readyShot){
    const touch=matchMedia('(pointer:coarse)').matches;
-   smallLabel('修理完了　／　'+(proLink.ready?'ZR':handset.aiming?'RT・R2':touch?'タッチ':'左クリックか Space')+' で再開',w*.5,h*.25,h,'#feeaac',w/h<.64?.884:1.213);
+   smallLabel('修理完了　／　'+(joyLink.ready?joyLink.name('fire'):proLink.ready?'ZR':handset.aiming?'RT・R2':touch?'タッチ':'左クリックか Space')+' で再開',w*.5,h*.25,h,'#feeaac',w/h<.64?.884:1.213);
    smallLabel('次の一発まで敵は動きません',w*.5,h*.25+max(24,h*.044),h,'#c7f8ee',.943);
    return
  }

@@ -115,7 +115,7 @@ const whistle=(()=>{
    button.classList.toggle('extraTime',on&&marks===3);
    const change=on?'open':ready?'full':'fill';
    const value=on?(Math.max(.1,length-age)).toFixed(1)+' 秒':ready?'スロー':'汽笛';
-   const input=handset.aiming?'X':coarse.matches?'押す':'Q';
+   const input=joyLink.ready?joyLink.name('horn'):handset.aiming?'X':coarse.matches?'押す':'Q';
    const delta=[change,value,input,Math.round(portion*125)].join('/');
    if(prev!==delta){
       button.dataset.phase=change;
